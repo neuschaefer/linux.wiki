@@ -24,6 +24,8 @@ This page tracks mainline support for the Wii.
 | SHA1/AES acceleration   | TBD                          | ??       | not sure if it's actually faster than PPC code...|
 | Disk drive support      | TBD                          | ??       |                                                  |
 | Wii U support           | TBD                          | ??       | another group has done some work                 |
+| kexec                   | untested                     | --       | it *should* work, but who knows?                 |
+| KVM                     | untested                     | --       | it, too, should work                             |
 
 
 [MFD]: https://github.com/torvalds/linux/blob/master/drivers/mfd/Kconfig
