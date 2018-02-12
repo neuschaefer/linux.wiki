@@ -20,7 +20,10 @@ This page tracks mainline support for the Wii.
 | EXI via SPI             | TBD                          | ??       | EXI for systems that shouldn't have it           |
 | Memory Card             | TBD                          | ??       | depends on EXI                                   |
 | RTC [MFD]               | TBD                          | ??       | depends on EXI                                   |
-
+| USBGecko driver         | TBD                          | ??       | arguably the most useful driver on top of EXI    |
+| SHA1/AES acceleration   | TBD                          | ??       | not sure if it's actually faster than PPC code...|
+| Disk drive support      | TBD                          | ??       |                                                  |
+| Wii U support           | TBD                          | ??       | another group has done some work                 |
 
 
 [MFD]: https://github.com/torvalds/linux/blob/master/drivers/mfd/Kconfig
