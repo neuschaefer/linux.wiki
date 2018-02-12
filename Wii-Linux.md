@@ -10,6 +10,7 @@ This page tracks mainline support for the Wii.
 | GPIO buttons (power,...)| almost ready for submission  | ??       | Requires GPIO interrupt support                  |
 | audio driver (DSP+AI)   | TBD                          | ??       |                                                  |
 | video driver (VI)       | TBD                          | ??       | fbdev or DRM? Where/when to convert color space? |
+| I2C/AVE                 | TBD                          | ??       | depends on GPIO; requires some debugging         |
 | SDHCI driver            | to be debugged               | long ago | something is broken                              |
 | Wifi                    | TBD                          | ??       | depends on SDHCI                                 |
 | SD card                 | TBD                          | ??       | depends on SDHCI                                 |
