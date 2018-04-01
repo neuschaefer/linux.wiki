@@ -3,10 +3,10 @@ This page tracks mainline support for the Wii.
 
 | Feature                 | Status                       | (to be) merged in | Other comments                          |
 | ----------------------- | ---------------------------- | -------- | ------------------------------------------------ |
-| [DISCONTIGMEM] on PPC32 | prototype done, patchset TBD | 4.17-rc1 | Replaces the old [ioremap hack].                 |
-| GPIO driver             | patchset v3 sent             | 4.17-rc1 | Requires discontigmem or resource.c hack         |
+| PPC32 ioremap rework    | merged                       | 4.17-rc1 | Replaces the old [ioremap hack].                 |
+| GPIO driver             | patchset v3 merged           | 4.17-rc1 | Requires discontigmem or resource.c hack         |
 | GPIO driver irq support | TBD                          | ??       |                                                  |
-| GPIO LED (in drive slot)| ready for submission         | ??       | Requires GPIO driver                             |
+| GPIO LED (in drive slot)| merged                       | 4.17-rc1 | Requires GPIO driver                             |
 | GPIO buttons (power,...)| almost ready for submission  | ??       | Requires GPIO interrupt support                  |
 | audio driver (DSP+AI)   | TBD                          | ??       |                                                  |
 | video driver (VI)       | TBD                          | ??       | fbdev or DRM? Where/when to convert color space? |
