@@ -5,17 +5,17 @@ This page tracks mainline support for the Wii.
 | ----------------------- | ---------------------------- | -------- | ------------------------------------------------ |
 | PPC32 ioremap rework    | merged                       | 4.17-rc1 | Replaces the old [ioremap hack].                 |
 | GPIO driver             | patchset v3 merged           | 4.17-rc1 | Requires discontigmem or resource.c hack         |
-| GPIO driver irq support | TBD                          | ??       |                                                  |
+| GPIO driver irq support | TBD                          | 4.18-rc1?|                                                  |
 | GPIO LED (in drive slot)| merged                       | 4.17-rc1 | Requires GPIO driver                             |
-| GPIO buttons (power,...)| almost ready for submission  | ??       | Requires GPIO interrupt support                  |
+| GPIO buttons (power,...)| almost ready for submission  | 4.18-rc1?| Requires GPIO interrupt support                  |
 | audio driver (DSP+AI)   | TBD                          | ??       |                                                  |
 | video driver (VI)       | TBD                          | ??       | fbdev or DRM? Where/when to convert color space? |
 | I2C/AVE                 | TBD                          | ??       | depends on GPIO; requires some debugging         |
-| SDHCI driver            | to be debugged               | long ago | something is broken                              |
-| Wifi                    | TBD                          | ??       | depends on SDHCI                                 |
-| SD card                 | TBD                          | ??       | depends on SDHCI                                 |
+| SDHCI driver            | works                        | long ago | interrupt-related brokenness is fixed            |
+| Wifi                    | fails to connect             | ??       | depends on SDHCI                                 |
+| SD card                 | works                        | ??       | depends on SDHCI                                 |
 | NAND flash              | TBD                          | ??       | perhaps not very useful...                       |
-| USB                     | to be debugged               | ??       | interrupt mapping seems to have problems         |
+| USB                     | TBD                          | ??       |                                                  |
 | Bluetooth               | TBD                          | ??       | depends on USB                                   |
 | EXI                     | TBD                          | ??       | it's a whole new subsystem                       |
 | EXI via SPI             | TBD                          | ??       | EXI for systems that shouldn't have it           |
