@@ -123,7 +123,7 @@ have occurred. It can be read and written.
 - Write the 8-bit value 0xff to reset the board.
 
 
-### 0xa1,0xa7: PWM
+### 0xa1-0xa7: PWM
 
  Register | Type | Description
 ----------|------|-------------------------------------------------------------
