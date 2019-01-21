@@ -64,7 +64,7 @@ registers:
    0x18   | u8   | [set to 0x01 in `msp430_auto_power`]
 
 
-### 0x1b-0x1c: Alarm offset
+### 0x1b-0x1c: RTC alarm
 
  Register | Type | Description
 ----------|------|-------------------------------------------------------------
