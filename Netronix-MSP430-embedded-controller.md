@@ -113,7 +113,7 @@ have occurred. It can be read and written.
 
 ### 0x70: Powerkeep
 
-- Write the 8-bit value 0x08 to keep the board powered one, or 0x00 to not keep
+- Write the 8-bit value 0x08 to keep the board powered on, or 0x00 to not keep
   it powered on.
 - On E60632, 0x10 is written to this register, in `msp_poweroff`.
 
