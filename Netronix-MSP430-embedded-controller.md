@@ -55,7 +55,7 @@ registers:
    0x15   | second, zero-based
 
 
-### 0x16-0x18: auto power (??)
+### 0x16-0x18: auto power on
 
  Register | Type | Description
 ----------|------|-------------------------------------------------------------
