@@ -5,15 +5,15 @@ This page tracks mainline support for the Wii.
 | ----------------------- | ---------------------------- | -------- | ------------------------------------------------ |
 | PPC32 ioremap rework    | merged                       | 4.17-rc1 | Replaces the old [ioremap hack].                 |
 | GPIO driver             | patchset v3 merged           | 4.17-rc1 | Requires discontigmem or resource.c hack         |
-| GPIO driver irq support | TBD                          | 4.18-rc1?|                                                  |
+| GPIO driver irq support | TBD                          | 5.0-rc1? |                                                  |
 | GPIO LED (in drive slot)| merged                       | 4.17-rc1 | Requires GPIO driver                             |
-| GPIO buttons (power,...)| almost ready for submission  | 4.18-rc1?| Requires GPIO interrupt support                  |
+| GPIO buttons (power,...)| almost ready for submission  | 5.0-rc1? | Requires GPIO interrupt support                  |
 | audio driver (DSP+AI)   | TBD                          | ??       |                                                  |
 | video driver (VI)       | TBD                          | ??       | fbdev or DRM? Where/when to convert color space? |
 | I2C/AVE                 | TBD                          | ??       | depends on GPIO; requires some debugging         |
 | SDHCI driver            | works                        | long ago | interrupt-related brokenness is fixed            |
 | Wifi                    | fails to connect             | ??       | depends on SDHCI                                 |
-| SD card                 | works                        | ??       | depends on SDHCI                                 |
+| SD card                 | works                        | done     | depends on SDHCI                                 |
 | NAND flash              | TBD                          | ??       | perhaps not very useful...                       |
 | USB                     | TBD                          | ??       |                                                  |
 | Bluetooth               | TBD                          | ??       | depends on USB                                   |
