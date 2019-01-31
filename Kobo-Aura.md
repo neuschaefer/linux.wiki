@@ -3,8 +3,8 @@ N514, rather than the newer Kobo Aura variants.
 
 ## See also
 
-- <Booting-a-Kobo-Aura-from-SD.md>
-- <Kobo-Aura-uboot.md>
+- [Booting a Kobo Aura from SD](Booting-a-Kobo-Aura-from-SD.md)
+- [Kobo Aura uboot](Kobo-Aura-uboot.md)
 
 
 ## Hardware details
