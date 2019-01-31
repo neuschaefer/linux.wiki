@@ -13,7 +13,7 @@ N514, rather than the newer Kobo Aura variants.
 - i.MX507 (MCIMX507CVM1B)
 - ED060XH3 panel
 - eMMC
-- TI PMIC for eInk (TPS65185)
+- TI PMIC for eInk ([TPS65185](https://www.ti.com/product/TPS65185))
 - [MSP430 embedded controller](Netronix-MSP430-embedded-controller)
 - CyberTan WC121 SDIO Wifi
 - ELAN eKTF2132 touch controller
