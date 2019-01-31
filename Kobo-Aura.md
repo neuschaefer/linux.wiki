@@ -14,7 +14,7 @@ N514, rather than the newer Kobo Aura variants.
 - ED060XH3 panel
 - eMMC
 - TI PMIC for eInk (TPS65185)
-- [MSP430 embedded controller][Netronix-MSP430-embedded-controller.md]
+- [MSP430 embedded controller](Netronix-MSP430-embedded-controller)
 - CyberTan WC121 SDIO Wifi
 - ELAN eKTF2132 touch controller
 - external µSD slot
@@ -23,8 +23,8 @@ N514, rather than the newer Kobo Aura variants.
 
 ## TODO list
 
-Several E-Book reader vendors (kobo, tolino, ...) buy their hardware design and
-kernel from a common source: [Netronix](http://www.netronixinc.com/).
+Multiple E-Book reader vendors (Kobo, Tolino) buy their hardware design
+and kernel from a common source: [Netronix](http://www.netronixinc.com/).
 
 ### hwconfig
 
@@ -58,7 +58,7 @@ see `ntx_hwconfig.h`
 ### Keypad Port (KPP)
 
 - [ ] Keypad DT node "fsl,imx21-kpp". ([u-boot pad configuration](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L2300))
-- [ ] Buttons
+- [ ] Buttons ([this table](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L914))
 
 ### E Ink support
 
