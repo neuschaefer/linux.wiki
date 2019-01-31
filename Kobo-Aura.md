@@ -57,8 +57,14 @@ see `ntx_hwconfig.h`
 
 ### Keypad Port (KPP)
 
-- [ ] Keypad DT node "fsl,imx21-kpp". ([u-boot pad configuration](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L2300))
+- [ ] Keypad DT node `fsl,imx21-kpp`. ([u-boot pad configuration](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L2300))
 - [ ] Buttons ([this table](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L914))
+
+### MMC
+
+- [ ] IOMUX setup ([uboot](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L1003))
+- [ ] [card detect pin](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2159)
+- [ ] Wifi [power/reset](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L671)/[interrupt](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2275)
 
 ### E Ink support
 
@@ -66,17 +72,19 @@ In the Kobo Aura, the E Ink display is driven by the EPDC controller in the
 i.MX507 SoC and a TI TPS65185x "PMIC for E Ink® VizplexTM Enabled Electronic
 Paper Display".
 
-- [ ] i.MX EPDC
+- [ ] i.MX EPDC [IOMUX setup](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L1260)
+- [ ] i.MX EPDC driver
+- [ ] E Ink panel modes
 - [ ] TPS65185 MFD
 - [ ] TPS65185 regulators
 - [ ] TPS65185 temperature monitoring
-- [ ] E Ink panel modes
 
 ### Touch screen
 
 HWConfig knows a number of different touch screen controllers. The Kobo Aura
 uses the ektf2132.
 
+- [ ] touch [interrupt/reset/power](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2067)
 - [ ] ektf2132; how similar to ektf2127 is it?
 
 ### i.MX drivers
