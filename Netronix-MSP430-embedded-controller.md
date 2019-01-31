@@ -28,7 +28,8 @@ For a register write:
 
 
 Even though the driver treats all register accesses as 16 bits wide, only the
-upper (first) byte is used in many cases.
+upper (first) byte is used in many cases. This is the case when this file
+speaks of 8-bit registers or values.
 
 
 ## Registers
@@ -118,7 +119,7 @@ have occurred. It can be read and written.
 - On E60632, 0x10 is written to this register, in `msp_poweroff`.
 
 
-### 0x90: reset
+### 0x90: Reset
 
 - Write the 8-bit value 0xff to reset the board.
 

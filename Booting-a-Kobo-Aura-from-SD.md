@@ -1,5 +1,5 @@
-Note that in this file, _Kobo Aura_ refers to the old Kobo Aura, model N514,
-rather than the newer Kobo Aura variants.
+Note that in this file, _Kobo Aura_ refers to the original Kobo Aura, model
+N514, rather than the newer Kobo Aura variants.
 
 - Connect wires and a UART to the serial port near the i.MX SoC (marked TX/RX/GND).
 - Make sure the u-boot shell can be entered. This may require changing the
