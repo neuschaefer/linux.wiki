@@ -56,7 +56,7 @@ see `ntx_hwconfig.h`
 - [x] status LEDs ([ON](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1955), ACT does not work)
 - [ ] Try driving the ON LED with PWM
 - [x] [power key](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2026)
-- [ ] [bypassed KPP](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2336)
+- [x] [bypassed KPP](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2336)
 
 ### Keypad Port (KPP)
 
