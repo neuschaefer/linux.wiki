@@ -31,6 +31,9 @@ Even though the driver treats all register accesses as 16 bits wide, only the
 upper (first) byte is used in many cases. This is the case when this file
 speaks of 8-bit registers or values.
 
+Reading registers that should be written unfortunately gives bogus results in
+most cases.
+
 
 ## Registers
 
