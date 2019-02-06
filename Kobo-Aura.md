@@ -52,10 +52,11 @@ see `ntx_hwconfig.h`
 ### GPIOs
 
 - [ ] charger status (see [`ntx_charge_status`](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1752))
-- [ ] TLE4913 [hall sensor](https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/input/keyboard/tle4913_keypad.c)
+- [x] TLE4913 [hall sensor](https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/input/keyboard/tle4913_keypad.c)
 - [x] status LEDs ([ON](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1955), ACT does not work)
 - [ ] Try driving the ON LED with PWM
-- [ ] [power key](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2026)
+- [x] [power key](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2026)
+- [ ] [bypassed KPP](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2336)
 
 ### Keypad Port (KPP)
 
@@ -64,7 +65,7 @@ see `ntx_hwconfig.h`
 
 ### MMC
 
-- [ ] IOMUX setup ([uboot](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L1003))
+- [ ] IOMUX setup ([uboot](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L1003), kernel: [SD/eMMC](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2214)/[Wifi](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L634))
 - [ ] general settings like [maximum clock frequency and bus width](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2194)
 - [ ] [card detect pin](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2159)
 - [ ] [eMMC power management](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2522)
