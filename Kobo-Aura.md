@@ -102,3 +102,4 @@ uses the ektf2132.
 
 - [ ] i.MX50 power management support
 - [ ] i.MX50 CPU frequency scaling
+- [ ] i.MX50 temperature sensor (chapter 53 in the reference manual)
