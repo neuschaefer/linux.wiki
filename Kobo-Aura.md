@@ -89,6 +89,7 @@ Paper Display".
 HWConfig knows a number of different touch screen controllers. The Kobo Aura
 uses the ektf2132.
 
+- [x] I2C IOMUX setup ([uboot](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L487))
 - [ ] touch [interrupt/reset/power](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2067)
 - [ ] ektf2132; how similar to ektf2127 is it?
 
