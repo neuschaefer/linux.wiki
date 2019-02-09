@@ -65,9 +65,10 @@ see `ntx_hwconfig.h`
 
 ### MMC
 
-- [ ] IOMUX setup ([uboot](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L1003), kernel: [SD/eMMC](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2214)/[Wifi](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L634))
-- [ ] general settings like [maximum clock frequency and bus width](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2194)
-- [ ] [card detect pin](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2159)
+- [x] IOMUX setup ([uboot](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L1003), kernel: [SD/eMMC](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2214)/[Wifi](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L634))
+- [x] general settings like [maximum clock frequency and bus width](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2194)
+- [x] [card detect pin](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2159)
+- [ ] [i.MX50 'PER' clock problem](https://lore.kernel.org/lkml/20190207225211.GA17552@latitude/)
 - [ ] [eMMC power management](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2522)
 - [ ] Wifi [power/reset](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L671)/[interrupt](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2275)
 
