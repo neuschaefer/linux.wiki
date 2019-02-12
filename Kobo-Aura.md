@@ -15,7 +15,7 @@ N514, rather than the newer Kobo Aura variants.
 - eMMC
 - TI PMIC for eInk ([TPS65185](https://www.ti.com/product/TPS65185))
 - [MSP430 embedded controller](Netronix-MSP430-embedded-controller)
-- CyberTan WC121 SDIO Wifi
+- CyberTan WC121 SDIO Wifi ([BCM43362](https://www.cypress.com/products/wi-fi))
 - ELAN eKTF2132 touch controller
 - external µSD slot
 - frontlight
