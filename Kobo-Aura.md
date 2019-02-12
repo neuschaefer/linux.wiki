@@ -60,6 +60,9 @@ see `ntx_hwconfig.h`
 
 ### Keypad Port (KPP)
 
+Since there's only one button on the keypad matrix, it can be used directly, in
+GPIO mode.
+
 - [ ] Keypad DT node `fsl,imx21-kpp`. ([u-boot pad configuration](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L2300))
 - [ ] Buttons ([this table](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L914))
 
@@ -69,8 +72,9 @@ see `ntx_hwconfig.h`
 - [x] general settings like [maximum clock frequency and bus width](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2194)
 - [x] [card detect pin](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2159)
 - [x] [i.MX50 'PER' clock problem](https://lore.kernel.org/lkml/20190207225211.GA17552@latitude/) ([patch](https://lore.kernel.org/lkml/20190211164048.7841-1-j.neuschaefer@gmx.net/T/#u))
-- [ ] [eMMC power management](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2522)
-- [ ] Wifi [power/reset](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L671)/[interrupt](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2275)
+- [ ] [eMMC power management](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2522) (doesn't seem to work)
+- [x] Wifi [power/reset](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L671)
+- [ ] Wifi [interrupt](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2275) (doesn't seem to work)
 
 ### E Ink support
 
