@@ -134,10 +134,12 @@ have occurred. It can be read and written.
    0xa1   | u8   | set to 0xff when disabling auto-poweroff
    0xa2   | u8   | set to 0xff when disabling auto-poweroff
    0xa3   | u8   | 0x01: enable PWM, 0x00: disable PWM
-   0xa4   | u8   | cycle time (8MHz/frequency), low byte
-   0xa5   | u8   | cycle time (8MHz/frequency), high byte
+   0xa4   | u8   | period (8MHz/frequency), low byte
+   0xa5   | u8   | period (8MHz/frequency), high byte
    0xa6   | u8   | duty cycle, low byte
    0xa7   | u8   | duty cycle, high byte
+
+The high bytes should be written first.
 
 
 

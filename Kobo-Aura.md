@@ -44,7 +44,7 @@ see `ntx_hwconfig.h`
 - [ ] MFD/regmap interface
 - [x] poweroff/reboot
 - [ ] PWM/frontlight
-- [ ] interrupts
+- [ ] [interrupts](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2362)
 - [ ] RTC
 - [ ] watchdog(?)
 - [ ] battery handling logic
@@ -97,6 +97,11 @@ uses the ektf2132.
 - [x] I2C IOMUX setup ([uboot](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L487))
 - [ ] touch [interrupt/reset/power](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2067)
 - [ ] ektf2132; how similar to ektf2127 is it?
+
+### Frontlight
+
+- [ ] PWM (see MSP430)
+- [ ] GPIOs ([FL_EN](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2241), [FL_R_EN](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1235))
 
 ### USB
 
