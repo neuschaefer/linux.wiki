@@ -41,11 +41,11 @@ see `ntx_hwconfig.h`
 - [x] version info at reg 0
 - [x] `#define NEWMSP (msp_id == 0xe916)`
 - [x] the [`powerkeep` feature](https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L652)
-- [ ] MFD/regmap interface
+- [x] MFD/regmap interface
 - [x] poweroff/reboot
-- [ ] PWM/frontlight
+- [x] PWM/frontlight
 - [ ] [interrupts](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2362)
-- [ ] RTC
+- [x] RTC
 - [ ] watchdog(?)
 - [ ] battery handling logic
 
@@ -102,12 +102,14 @@ uses the ektf2132.
 
 - [ ] PWM (see MSP430)
 - [ ] GPIOs ([FL_EN](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2241), [FL_R_EN](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1235))
+- [ ] pwm-backlight devicetree binding with boost GPIO
 
 ### USB
 
-- [ ] device mode
+- [x] device mode
 - [ ] host mode
-- [ ] cable detection ([ACIN_PG](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1969), [ACIN_ID?](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L46))
+- [x] cable detection ([ACIN_PG](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1969))
+- [ ] mode detection ([ACIN_ID?](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L46), doesn't seem to work)
 
 ### i.MX drivers
 
