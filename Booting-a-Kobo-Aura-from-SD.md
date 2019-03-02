@@ -32,9 +32,9 @@ stderr=serial
 Environment size: 616/131068 bytes
 ```
 
-- Beware that the system locks up after about 16 seconds in the u-boot shell,
-  probably due to an expiring watchdog. Do *NOT* have a `saveenv` command in
-  progress when this timer expires.
+- Beware that the system is shutdown after about 16 seconds in the u-boot
+  shell, probably due to an expiring watchdog. Do *NOT* have a `saveenv`
+  command in progress when this timer expires.
 - Prepare a micro-SD card by writing a kernel in zImage format at offset
   `0x100000` (1MiB), and plug it into the device. To avoid overwriting the root
   filesystem, do not write further than offset `0xf00000` on the card. This

@@ -82,12 +82,25 @@ In the Kobo Aura, the E Ink display is driven by the EPDC controller in the
 i.MX507 SoC and a TI TPS65185x "PMIC for E Ink® VizplexTM Enabled Electronic
 Paper Display".
 
+#### EPDC
+
 - [ ] i.MX EPDC [IOMUX setup](https://github.com/neuschaefer/u-boot/blob/kobo-aura/board/freescale/mx50_rdp/mx50_rdp.c#L1260)
 - [ ] i.MX EPDC driver
 - [ ] E Ink panel modes
-- [ ] TPS65185 MFD
-- [ ] TPS65185 regulators
-- [ ] TPS65185 temperature monitoring
+- [ ] runtime power management
+
+#### TPS65185
+
+- [ ] [I2C setup](https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/video/mxc/mxc_epdc_fake_s1d13522.c#L459) (address 0x68)
+- [ ] [GPIO](https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/video/mxc/lk_tps65185.c#L95) [setup](https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/video/mxc/lk_tps65185.c#L673)
+- [ ] VIN power supply (connected to battery voltage via a GPIO-controlled regulator)
+- [ ] MFD/regmap
+- [ ] interrupts
+- [ ] regulators
+- [ ] VCOM kick-back voltage measurement
+- [ ] temperature monitoring
+- [ ] runtime power management
+
 
 ### Touch screen
 
@@ -109,7 +122,7 @@ uses the ektf2132.
 - [x] device mode
 - [ ] host mode
 - [x] cable detection ([ACIN_PG](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1969))
-- [ ] mode detection ([ACIN_ID?](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L46), doesn't seem to work)
+- [ ] mode detection ([ACIN_ID](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L46), doesn't seem to work)
 
 ### i.MX drivers
 
