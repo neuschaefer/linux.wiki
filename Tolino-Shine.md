@@ -1,0 +1,68 @@
+The Tolino Shine was the first Tolino. It is similar to the Kobo Aura, except
+for the touch-related parts, which are like in other IR touch based Tolinos.
+
+## See also
+
+- [Booting a Kobo Aura from SD](Booting-a-Kobo-Aura-from-SD): Something similar
+  should work. I haven't tried yet.
+
+
+## Hardware details
+
+- Board model: E606E0 (hwconfig: 30)
+- i.MX507 (MCIMX507CVM8B)
+- ED060XG1 panel
+- internal µSD card
+- TI PMIC for eInk ([TPS65185](https://www.ti.com/product/TPS65185))
+- [MSP430 embedded controller](Netronix-MSP430-embedded-controller)
+- CyberTan WC121 SDIO Wifi ([BCM43362](https://www.cypress.com/products/wi-fi))
+- zForce touch IC
+- Mystery MSP430 (430 V325 J 3AI)
+- external µSD slot
+- frontlight
+
+
+## TODO list
+
+### MSP430 EC
+
+- [ ] [I2C setup in general](https://github.com/neuschaefer/u-boot/blob/tolino-shine/board/freescale/mx50_rdp/mx50_rdp.c#L300)
+- [ ] [I2C](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L2418)/[IRQ](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L51)
+- [ ] PWM
+- [ ] RTC
+- [ ] battery monitoring
+
+
+### Touch (zForce)
+
+- [ ] I2C: [i2c1:0x50](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L2160)
+- [ ] IRQ: [GPIO5[15]](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L165)
+
+
+### GPIO buttons (KEYPAD controller is not used)
+
+- [ ] [column signals?](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L2553)
+- [ ] [button setup](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L2986), [GPIO numbers](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L73)
+
+
+### LEDs
+
+- [ ] [GPIO_LED_ON](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L182)
+- [ ] GPIO_ACT_ON
+
+
+### MMC
+
+- [ ] [SD2_CD](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L52)
+- [ ] [general](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L3703) [setup](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L2559)
+
+
+### Frontlight
+
+- [ ] [TABLE1](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L1153) (hwconfig indicates TABLE0, but there's a [special case](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L1230) for this board, to select TABLE1); [beware the 330](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L1174)
+- GPIOs: [FL_EN](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L68) (active low), [FL_R_EN](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L69) (active high)
+
+
+### TPS65185/EPDC
+
+- [ ] TPS65185 [GPIOs](https://github.com/neuschaefer/linux/blob/tolino-shine/drivers/video/mxc/lk_tps65185.c#L103)
