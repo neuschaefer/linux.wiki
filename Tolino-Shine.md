@@ -47,8 +47,8 @@ for the touch-related parts, which are like in other IR touch based Tolinos.
 
 ### LEDs
 
-- [ ] [GPIO_LED_ON](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L182)
-- [ ] GPIO_ACT_ON
+This board has no indicator LEDs. (There is a footprint for LED1, but it's
+unpopulated.)
 
 
 ### MMC
@@ -60,7 +60,7 @@ for the touch-related parts, which are like in other IR touch based Tolinos.
 ### Frontlight
 
 - [ ] [TABLE1](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L1153) (hwconfig indicates TABLE0, but there's a [special case](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L1230) for this board, to select TABLE1); [beware the 330](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L1174)
-- GPIOs: [FL_EN](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L68) (active low), [FL_R_EN](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L69) (active high)
+- [ ] GPIOs: [FL_EN](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L68) (active low), [FL_R_EN](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L69) (active high)
 
 
 ### TPS65185/EPDC

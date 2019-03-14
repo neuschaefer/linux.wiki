@@ -112,6 +112,7 @@ have occurred. It can be read and written.
    0x0001  | Battery is critically low
    0x0002  | only used in [dead code](https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L829)
    0x0008  | On board E606F0B (Kobo Aura), this bit [indicates] that the battery is charging (or discharging?)
+   0x0020  | Battery is critically low ([in Tolino Shine source code](https://github.com/neuschaefer/linux/blob/tolino-shine/drivers/mxc/pmic/core/pmic_core_i2c.c#L736))
    0x8000  | Alarm triggered
 
 

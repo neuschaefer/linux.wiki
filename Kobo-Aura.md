@@ -9,7 +9,7 @@ N514, rather than the newer Kobo Aura variants.
 
 ## Hardware details
 
-- model N514, board E606F0B
+- model N514, board E606F0B (hwconfig: 35)
 - i.MX507 (MCIMX507CVM1B)
 - ED060XH3 panel
 - eMMC
