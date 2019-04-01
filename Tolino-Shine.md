@@ -37,6 +37,7 @@ for the touch-related parts, which are like in other IR touch based Tolinos.
 
 - [ ] I2C: [i2c1:0x50](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L2160)
 - [ ] IRQ: [GPIO5[15]](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L165)
+- [ ] RST: [GPIO5[26]](https://github.com/neuschaefer/linux/blob/tolino-shine/drivers/input/touchscreen/zforce_i2c.c#L74)
 
 
 ### GPIO buttons (KEYPAD controller is not used)

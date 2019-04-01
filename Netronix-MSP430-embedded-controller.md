@@ -1,7 +1,7 @@
 
-In older board designs, such as the Kobo Aura (N514/E606F0B), [Netronix] uses a
+In older board designs, such as the Kobo Aura (N514/E606F0B), [Netronix] uses an
 [MSP430] as an embedded controller (EC) which handles several features including
-basic power sequencing of the i.MX SoC. The MSP430 is connected via I²C and
+poweron/poweroff of the i.MX SoC. The MSP430 is connected via I²C and
 [responds to address 0x43].
 
 There are two register layouts. The new one is detected by the [`NEWMSP` macro],
