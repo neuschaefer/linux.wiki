@@ -3,8 +3,7 @@ for the touch-related parts, which are like in other IR touch based Tolinos.
 
 ## See also
 
-- [Booting a Kobo Aura from SD](Booting-a-Kobo-Aura-from-SD): Something similar
-  should work. I haven't tried yet.
+- [Booting a Tolino Shine from SD](Booting-a-Tolino-Shine-from-SD)
 
 
 ## Hardware details
