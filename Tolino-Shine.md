@@ -39,10 +39,16 @@ for the touch-related parts, which are like in other IR touch based Tolinos.
 - [ ] RST: [GPIO5[26]](https://github.com/neuschaefer/linux/blob/tolino-shine/drivers/input/touchscreen/zforce_i2c.c#L74)
 
 
-### GPIO buttons (KEYPAD controller is not used)
+### GPIO buttons
 
+U-boot configures the KEYPAD controller, but the kernel uses the GPIOs to scan
+the buttons.
+
+- [ ] basic keypad configuration in the kernel: [A](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L391), [B](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L852), [C](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L64)
+- [ ] [GPIO-based button setup](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L2986), [GPIO numbers](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L73), [IOMUX setup](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L2553) ([macro](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L240) [definitions](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L64))
 - [ ] [column signals?](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L2553)
-- [ ] [button setup](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L2986), [GPIO numbers](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L73)
+- [ ] [power button (it's actually a slider)](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L2192), [IOMUX](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L114)
+- [ ] keypad configuration [in u-boot](https://github.com/neuschaefer/u-boot/blob/tolino-shine/board/freescale/mx50_rdp/mx50_rdp.c#L2056)
 
 
 ### LEDs
