@@ -25,10 +25,10 @@ for the touch-related parts, which are like in other IR touch based Tolinos.
 
 ### MSP430 EC
 
-- [ ] [I2C setup in general](https://github.com/neuschaefer/u-boot/blob/tolino-shine/board/freescale/mx50_rdp/mx50_rdp.c#L300)
-- [ ] [I2C](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L2418)/[IRQ](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L51)
+- [x] [I2C setup in general](https://github.com/neuschaefer/u-boot/blob/tolino-shine/board/freescale/mx50_rdp/mx50_rdp.c#L300)
+- [x] [I2C](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L2418)/[IRQ](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L51)
 - [ ] PWM
-- [ ] RTC
+- [x] RTC
 - [ ] battery monitoring
 
 
@@ -59,10 +59,11 @@ unpopulated.)
 
 ### MMC
 
-- [ ] [SD2_CD](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L52)
+- [x] [SD2_CD](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L52)
 - [ ] [general](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L3703) [setup](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_rdp.c#L2559)
-- [ ] IOMUX for external/internal SD: [setup](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L2377), [values for SD2](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L399), [values for SD1](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L327), [`MX50_SD_DSM_PAD_CTRL`](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L37)
-- [ ] IOMUX for WiFi: [setup](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L508), [macros for SD3](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L518), [pad values](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L44)
+- [x] IOMUX for external/internal SD: [setup](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L2377), [values for SD2](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L399), [values for SD1](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L327), [`MX50_SD_DSM_PAD_CTRL`](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L37)
+- [x] IOMUX for WiFi: [setup](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L508), [macros for SD3](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L518), [pad values](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/plat-mxc/include/mach/iomux-mx50.h#L44)
+- [x] WiFi [power/reset](https://github.com/neuschaefer/linux/blob/tolino-shine/arch/arm/mach-mx5/mx50_ntx_io.c#L47)
 
 
 ### Frontlight
