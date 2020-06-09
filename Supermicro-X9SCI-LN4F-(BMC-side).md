@@ -142,4 +142,4 @@ crc32 = 0xdd28ac71
 - [Thomas Krenn wiki](https://www.thomas-krenn.com/en/wiki/Nuvoton_WPCM450R_IPMI_Chip_with_AMI-Software)
 - [bmcnonsense](https://github.com/Keno/bmcnonsense)
 - [X8SIL-F explorations by devttys0](https://blog.devicenull.org/2014/06/06/x8sil-f-ipmi-serial-debug-port.html)
-- [Knogle's page about Supermicro WPCM450 BMCs](https://github.com/Knogle/Supermicro-Nuvoton-WPCM450-IPMI)
+- [Knogle's page about Supermicro WPCM450 BMCs](https://github.com/Knogle/Supermicro-Nuvoton-WPCM450-IPMI) ([ATEN version](https://github.com/Knogle/Supermicro-Nuvoton-WPCM450-IPMI-ATEN))
