@@ -110,9 +110,9 @@ have occurred. It can be read and written.
  Bit value | description
 -----------|-----------------
    0x0001  | Battery is critically low
-   0x0002  | only used in [dead code](https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L829)
+   0x0002  | only used in [dead code](https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L829)
    0x0008  | On board E606F0B (Kobo Aura), this bit [indicates] that the battery is charging (or discharging?)
-   0x0020  | Battery is critically low ([in Tolino Shine source code](https://github.com/neuschaefer/linux/blob/tolino-shine/drivers/mxc/pmic/core/pmic_core_i2c.c#L736))
+   0x0020  | Battery is critically low ([in Tolino Shine source code](https://github.com/neuschaefer/linux/blob/vendor/tolino-shine/drivers/mxc/pmic/core/pmic_core_i2c.c#L736))
    0x8000  | Alarm triggered
 
 
@@ -146,11 +146,11 @@ The high bytes should be written first.
 
 [Netronix]: http://www.netronixinc.com/
 [MSP430]: https://en.wikipedia.org/wiki/TI_MSP430
-[responds to address 0x43]: https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2072
-[`NEWMSP` macro]: https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L56
-[treated as a big-endian u16]: https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L517
-[Jospeh 100108 // start ADC]: https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L593
-[set to 0x01 in `msp430_auto_power`]: https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L636
-[Write `0x01` on boards other than the E60632.]: https://github.com/neuschaefer/linux/blob/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L613
-[indicates]: https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1752
-[GPIO line in falling edge mode]: https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2362
+[responds to address 0x43]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/arch/arm/mach-mx5/mx50_rdp.c#L2072
+[`NEWMSP` macro]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L56
+[treated as a big-endian u16]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L517
+[Jospeh 100108 // start ADC]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L593
+[set to 0x01 in `msp430_auto_power`]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L636
+[Write `0x01` on boards other than the E60632.]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L613
+[indicates]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1752
+[GPIO line in falling edge mode]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2362
