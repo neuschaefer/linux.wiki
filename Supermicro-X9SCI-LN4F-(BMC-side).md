@@ -144,3 +144,4 @@ crc32 = 0xdd28ac71
 - [X8SIL-F explorations by devttys0](https://blog.devicenull.org/2014/06/06/x8sil-f-ipmi-serial-debug-port.html)
 - [Knogle's page about Supermicro WPCM450 BMCs](https://github.com/Knogle/Supermicro-Nuvoton-WPCM450-IPMI) ([ATEN version](https://github.com/Knogle/Supermicro-Nuvoton-WPCM450-IPMI-ATEN))
 - [Supermicro GPL software](https://www.supermicro.com/wftp/GPL/)
+- [WPCM450 documentation](https://github.com/neuschaefer/wpcm450/wiki/)
