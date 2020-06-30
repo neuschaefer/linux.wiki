@@ -8,6 +8,13 @@ There are two register layouts. The new one is detected by the [`NEWMSP` macro],
 which checks if the version number is `0xe916`. This file documents the old
 layout.
 
+## Known versions
+
+ version number  | found in device    | features used
+-----------------|--------------------|------------------------------------
+  `TODO`         |  TODO              | TODO
+
+
 ## Interrupts
 
 Interrupts are signaled through a [GPIO line in falling edge mode].
