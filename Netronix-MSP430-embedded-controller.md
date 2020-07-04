@@ -139,8 +139,8 @@ have occurred. It can be read and written.
 
  Register | Type | Description
 ----------|------|-------------------------------------------------------------
-   0xa1   | u8   | set to 0xff when disabling auto-poweroff
-   0xa2   | u8   | set to 0xff when disabling auto-poweroff
+   0xa1   | u8   | set to 0xff [when disabling front light auto-off timer](https://github.com/neuschaefer/linux/blob/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1260)
+   0xa2   | u8   | set to 0xff when disabling front light auto-off timer
    0xa3   | u8   | 0x01: enable PWM, 0x00: disable PWM
    0xa4   | u8   | period (8MHz/frequency), low byte
    0xa5   | u8   | period (8MHz/frequency), high byte
