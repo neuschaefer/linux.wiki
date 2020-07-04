@@ -137,15 +137,19 @@ have occurred. It can be read and written.
 
 ### 0xa1-0xa7: PWM
 
+On some versions, two PWM outputs are supported (intended for [white and red light]).
+
  Register | Type | Description
 ----------|------|-------------------------------------------------------------
    0xa1   | u8   | set to 0xff [when disabling front light auto-off timer](https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1260)
    0xa2   | u8   | set to 0xff when disabling front light auto-off timer
-   0xa3   | u8   | 0x01: enable PWM, 0x00: disable PWM
+   0xa3   | u8   | 0x01: enable PWM, 0x00: disable PWM; 0x02: enable second PWM
    0xa4   | u8   | period (8MHz/frequency), low byte
    0xa5   | u8   | period (8MHz/frequency), high byte
    0xa6   | u8   | duty cycle, low byte
    0xa7   | u8   | duty cycle, high byte
+   0xa8   | u8   | duty cycle of second output, low byte ([on boards where FL_PWM=4](https://github.com/neuschaefer/linux/blob/vendor/tolino-vision2/drivers/misc/ntx-misc.c#L2184))
+   0xa9   | u8   | duty cycle of second output, high byte
 
 The high bytes should be written first.
 
@@ -161,3 +165,4 @@ The high bytes should be written first.
 [Write `0x01` on boards other than the E60632.]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L613
 [indicates]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1752
 [GPIO line in falling edge mode]: https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L2362
+[white and red light]: https://en.wikipedia.org/wiki/Redshift_(software)
