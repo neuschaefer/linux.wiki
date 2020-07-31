@@ -12,7 +12,7 @@ layout.
 
  version number  | found in device    | features used                  | other remarks
 -----------------|--------------------|--------------------------------|---------------------
-  `d726`         | Kobo Aura          | Power, RTC, PWM                | --
+  `d726`         | Kobo Aura          | Power, RTC, PWM                | Reading the version register appears to be enough to keep the power on
   `e916`         | unknown            | unknown                        | uses the new register layout
 
 
