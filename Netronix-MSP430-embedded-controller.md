@@ -10,9 +10,10 @@ layout.
 
 ## Known versions
 
- version number  | found in device    | features used
------------------|--------------------|------------------------------------
-  `TODO`         |  TODO              | TODO
+ version number  | found in device    | features used                  | other remarks
+-----------------|--------------------|--------------------------------|---------------------
+  `d726`         | Kobo Aura          | Power, RTC, PWM                | --
+  `e916`         | unknown            | unknown                        | uses the new register layout
 
 
 ## Interrupts
