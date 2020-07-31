@@ -126,7 +126,7 @@ have occurred. It can be read and written.
 
 ### 0x70: Powerkeep
 
-- Write the 8-bit value 0x08 to keep the board powered on, or 0x00 to not keep
+- Write the 8-bit value [0x08 to keep the board powered on](https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L652), or 0x00 to not keep
   it powered on.
 - On E60632, 0x10 is written to this register, in `msp_poweroff`.
 
