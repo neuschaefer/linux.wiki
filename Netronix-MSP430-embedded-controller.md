@@ -134,6 +134,7 @@ have occurred. It can be read and written.
 ### 0x90: Reset
 
 - Write the 8-bit value 0xff to reset the board.
+- Even reading the register will cause a reset?
 
 
 ### 0xa1-0xa7: PWM
@@ -153,6 +154,8 @@ On some versions, two PWM outputs are supported (intended for [white and red lig
    0xa9   | u8   | duty cycle of second output, high byte
 
 The high bytes should be written first.
+
+PWM state can't be read back.
 
 
 
