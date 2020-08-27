@@ -143,8 +143,8 @@ On some versions, two PWM outputs are supported (intended for [white and red lig
 
  Register | Type | Description
 ----------|------|-------------------------------------------------------------
-   0xa1   | u8   | set to 0xff [when disabling front light auto-off timer](https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1260)
-   0xa2   | u8   | set to 0xff when disabling front light auto-off timer
+   0xa1   | u8   | [auto-off timer, high part](https://github.com/neuschaefer/linux/blob/vendor/tolino-vision2/drivers/misc/ntx-misc.c#L680). set to 0xff [when disabling front light auto-off timer](https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1260)
+   0xa2   | u8   | auto-off timer, low part. set to 0xff when disabling front light auto-off timer
    0xa3   | u8   | 0x01: enable PWM, 0x00: disable PWM; 0x02: enable second PWM
    0xa4   | u8   | period (8MHz/frequency), low byte
    0xa5   | u8   | period (8MHz/frequency), high byte
