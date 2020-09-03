@@ -157,6 +157,8 @@ The high bytes should be written first.
 
 PWM state can't be read back.
 
+Writing a duty cycle of 0 gets the device into a weird state where writing a higher duty cycle doesn't get a PWM-connected LED back to full brightness.
+
 
 
 [Netronix]: http://www.netronixinc.com/
