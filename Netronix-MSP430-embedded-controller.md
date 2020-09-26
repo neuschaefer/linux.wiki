@@ -153,7 +153,7 @@ On some versions, two PWM outputs are supported (intended for [white and red lig
    0xa8   | u8   | duty cycle of second output, low byte ([on boards where FL_PWM=4](https://github.com/neuschaefer/linux/blob/vendor/tolino-vision2/drivers/misc/ntx-misc.c#L2184))
    0xa9   | u8   | duty cycle of second output, high byte
 
-The high bytes should be written first.
+The high bytes should be written first. Changes in period or duty cycle take effect after the low byte is written.
 
 PWM state can't be read back.
 
