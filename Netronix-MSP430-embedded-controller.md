@@ -157,8 +157,11 @@ The high bytes should be written first. Changes in period or duty cycle take eff
 
 PWM state can't be read back.
 
-Writing a duty cycle of 0 gets the device into a weird state where writing a higher duty cycle doesn't get a PWM-connected LED back to full brightness.
+#### Failure modes
 
+- Writing a duty cycle of 0 sometimes gets the device into a weird state where writing a higher duty cycle doesn't get a PWM-connected LED back to full brightness.
+
+- Sometimes disabling and re-enabling the PWM output (via register 0xa3), without reconfiguring period/duty cycle, results in a blinking pattern (at around 2-10 Hz).
 
 
 [Netronix]: http://www.netronixinc.com/
