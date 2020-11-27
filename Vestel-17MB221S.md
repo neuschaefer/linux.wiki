@@ -3,3 +3,39 @@ The Vestel 17MB211S is a Television mainboard from the ODM Vestel. It is used in
 - SoC: NOVATEK NT72563MBG-GA
 - NOR flash: Winbond 25Q16JVSIQ
 - NAND flash: Micron 29F4G08ABAEA
+
+
+## Board details
+
+- After adding two resistors, `RX_STBY` and `TX_STBY` can be accessed on pins
+  10 and 12 of the (hidden) SCART connector footprint.
+- These signals are connected to pins `STBC_UART_1_RX` and `STBC_UART_1_TX` of
+  the Novatek SoC.
+
+![placement of UART pins](Vestel-mb211s-uart-annotated.jpg)
+
+
+## The SoC (NT7256)
+
+- The STBC is 8051
+- Judging from messages in NOR flash, the main CPU is MIPS
+- There is no MIPS or ARM code in NOR flash, suggesting that the main CPU boots
+  directly from NAND flash
+
+
+```
+NO
+SPI ID:0xEF4015
+
+SPI type:0x01
+Spi Su2:0x02
+Read back data from SPI....
+P:0000
+B:10
+sysidx:0001
+Pwr on:01
+
+RstCode:00000000
+
+PowerOnEvent: 0x02
+```
