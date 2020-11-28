@@ -41,10 +41,11 @@ performs I/O and manages the system while the application processor if off.
 ### Memory layout (incomplete)
 
  space  | begin | end  | description
- code   | 0000  | ?fff | flash @ 0x0000
- code   | a000  | cfff | flash @ 0x6000
- extern | 0000  | ???? | RAM, preloaded with flash @ 0x0000
- extern | f000  | ffff | MMIO registers
+--------|-------|------|------------------------------------------------
+ code   |`0000` |`?fff`| flash @ 0x0000
+ code   |`a000` |`cfff`| flash @ 0x6000
+ extern |`0000` |`????`| RAM, preloaded with flash @ 0x0000
+ extern |`f000` |`ffff`| MMIO registers
 
 Reading from code space (movc) is broken: It reads the same bytes that can be
 found in external space (movx), even though there are addresses which contain
