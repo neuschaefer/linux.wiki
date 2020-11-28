@@ -1,6 +1,6 @@
 The Vestel 17MB211S is a Television mainboard from the ODM Vestel. It is used in many televisions.
 
-- SoC: [Novatek NT72563MBG-GA](./Novatek NT7256 SoC)
+- SoC: [Novatek NT72563MBG-GA](./Novatek-NT72563)
 - NOR flash: Winbond [25Q16JVSIQ](https://www.winbond.com/resource-files/w25q16jv%20spi%20revd%2008122016.pdf) (2 MiB)
 - NAND flash: Micron 29F4G08ABAEA (512 MiB)
 
