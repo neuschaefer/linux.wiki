@@ -23,20 +23,20 @@ PowerOnEvent: 0x02
 _(Text printed on the serial port when power is applied to an [MB211S](./Vestel-17MB211S) mainboard)_
 
 
-## Stand-by Controller (STBC)
-
-A central feature of the SoC is the "stand-by controller", an
-[8051](http://sdcc.sourceforge.net/doc/sdccman.pdf)-based processor that
-performs I/O and manages the system while the application processor if off.
-
-
-### Boot flow
+## Boot flow
 
 - Something, presumably the STBC's bootrom code, prints `NO` on the serial port
 - 8051 code begins at address 0x0000, jumps to 0x0086, clears internal RAM
 - The main function runs through
 - At some point the application processor is started
+- The application processor presumably loads a bootloader/OS from NAND flash
 
+
+## Stand-by Controller (STBC)
+
+A central feature of the SoC is the "stand-by controller", an
+[8051](http://sdcc.sourceforge.net/doc/sdccman.pdf)-based processor that
+performs I/O and manages the system while the application processor if off.
 
 ### Memory layout (incomplete)
 
