@@ -16,33 +16,6 @@ A service manual is available [at electronica-pt.com](https://www.electronica-pt
   10 and 12 of the (hidden) SCART connector footprint.
 - These signals are connected to pins `STBC_UART_1_RX` and `STBC_UART_1_TX` of
   the Novatek SoC.
+- Code and data in SPI flash can be changed, there is no verification.
 
 ![placement of UART pins](Vestel-mb211s-uart-annotated.jpg)
-
-
-## The SoC (NT7256)
-
-- The STBC is 8051
-- Judging from messages in NOR flash, the main CPU is MIPS
-- There is no MIPS or ARM code in NOR flash, suggesting that the main CPU boots
-  directly from NAND flash
-
-
-```
-NO
-SPI ID:0xEF4015
-
-SPI type:0x01
-Spi Su2:0x02
-Read back data from SPI....
-P:0000
-B:10
-sysidx:0001
-Pwr on:01
-
-RstCode:00000000
-
-PowerOnEvent: 0x02
-```
-
-Code and data in SPI flash can be changed, there is no verification.
