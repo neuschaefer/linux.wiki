@@ -7,7 +7,7 @@ The Vestel 17MB211S is a Television mainboard from the ODM Vestel. It is used in
 
 ## Board details
 
-A service manual is available [at electronica-pt.com](https://www.electronica-pt.com/esquema/func-fileinfo/73890/)
+A service manual is available [at electronica-pt.com](https://www.electronica-pt.com/esquema/func-fileinfo/73890/), schematics can be downloaded [from ElektroTanya](https://elektrotanya.com/vestel_17mb211-r3_sch.pdf/download.html)
 
 - After adding two resistors, `RX_STBY` and `TX_STBY` can be accessed on pins
   10 and 12 of the (hidden) SCART connector footprint.
