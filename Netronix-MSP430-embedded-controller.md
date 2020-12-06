@@ -155,6 +155,8 @@ On some versions, two PWM outputs are supported (intended for [white and red lig
 
 The high bytes should be written first. Changes in period or duty cycle take effect after the low byte is written.
 
+The period and duty cycle can be written in an interleaved fashion (period high, duty cycle high, period low, duty cycle low; tested on firmware version d726).
+
 PWM state can't be read back.
 
 #### Failure modes
