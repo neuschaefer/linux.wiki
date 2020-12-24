@@ -1,4 +1,4 @@
-The [Supermicro X9SCI-LN4F](https://www.supermicro.com/products/motherboard/Xeon/C202_C204/X9SCI-LN4F.cfm) server board features a Winbond/Nuvoton WPCM450 BMC and a 16 MiB flash for BMC firmware.
+The [Supermicro X9SCI-LN4F](https://www.supermicro.com/products/motherboard/Xeon/C202_C204/X9SCI-LN4F.cfm) server board features a [Winbond/Nuvoton WPCM450 BMC](https://github.com/neuschaefer/wpcm450/wiki/) and a 16 MiB flash for BMC firmware.
 
 ## UART
 
