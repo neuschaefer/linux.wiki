@@ -5,6 +5,7 @@ The [Supermicro X9SCI-LN4F](https://www.supermicro.com/products/motherboard/Xeon
 The BMC's UART is exposed on the right pad of R1247 (TX) and R1162 (RX):
 
 ![location of debug UART pads](wpcmuart.jpg)
+(_photo of Supermicro X9SCi-LN4F revision 1.01_)
 
 
 ```
