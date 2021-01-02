@@ -5,7 +5,7 @@ The Vestel 17MB211S is a Television mainboard from the ODM Vestel. It is used in
 - NAND flash: Micron 29F4G08ABAEA (512 MiB)
 
 ![Photo of the 17MB221 board](https://1.bp.blogspot.com/-brcb9c-Biwg/X5GDHtMvpqI/AAAAAAABHzs/nD_B68X8A3USZZE3jRTpDhYTUXxjE6hZwCLcBGAsYHQ/s1200/17MB211_DCE.jpg)
-_(Board photo courtesy of [Master Electronics Repair](https://masterelectronicsrepair.blogspot.com/search?q=17MB211) ©2010 Frank Sharp. Note that the 17MB221 variant is shown, which has a SCART connector instead of a row of three cinch connectors)_
+_(Board photo courtesy of [Master Electronics Repair](https://masterelectronicsrepair.blogspot.com/search?q=17MB211) ©2010 Frank Sharp. Note that the 17MB211 variant is shown, which has a SCART connector instead of a row of three cinch connectors)_
 
 
 ## Board details
