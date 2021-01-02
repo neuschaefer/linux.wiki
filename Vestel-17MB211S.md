@@ -25,6 +25,6 @@ A service manual is available [at electronica-pt.com](https://www.electronica-pt
 
 - Take a 3.3V serial adapter
 - Take a [SCART cable](https://pinouts.ru/Audio-Video-Hardware/Scart_pinout.shtml)
-- Connect a ground signal - pin 4,5,9,13,14,17,18, or 21 (shield) - to the serial adapter's ground
+- Connect a ground signal (e.g. 14) to the serial adapter's ground
 - Connect pin 12 (`TX_STBY`) to the serial adapter's RX line
 - Connect pin 10 (`RX_STBY`) to the serial adapter's TX line
