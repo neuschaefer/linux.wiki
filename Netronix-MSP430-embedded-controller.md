@@ -165,6 +165,9 @@ PWM state can't be read back.
 
 - Sometimes disabling and re-enabling the PWM output (via register 0xa3), without reconfiguring period/duty cycle, results in a blinking pattern (at around 2-10 Hz).
 
+- Disabling/enabling the PWM output multiples times in quick succession seems to
+  upset the EC quite badly, to the point where system reset might not work properly anymore.
+  The EC driver used on the Kobo Aura sleeps after [enabling](https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/arch/arm/mach-mx5/mx50_ntx_io.c#L1263) PWM output.
 
 [Netronix]: http://www.netronixinc.com/
 [MSP430]: https://en.wikipedia.org/wiki/TI_MSP430
