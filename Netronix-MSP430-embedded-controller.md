@@ -14,6 +14,7 @@ layout.
 -----------------|--------------------|--------------------------------|---------------------
   `d726`         | Kobo Aura          | Power, RTC, PWM                | Reading the version register appears to be enough to keep the power on
   `e916`         | unknown            | unknown                        | uses the new register layout
+  `f110`         | Tolino Shine 2 HD  | PWM                            | I2C messages aren't ACKed
 
 
 ## Interrupts
