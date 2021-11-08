@@ -134,7 +134,7 @@ have occurred. It can be read and written.
 
 ### 0x90: Reset
 
-- Write the 8-bit value 0xff to reset the board.
+- [Write the 8-bit value 0xff to reset the board](https://github.com/neuschaefer/linux/blob/vendor/kobo-aura/drivers/mxc/pmic/core/pmic_core_i2c.c#L645).
 - Even reading the register will cause a reset?
 
 
