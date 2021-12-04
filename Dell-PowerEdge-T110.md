@@ -1,5 +1,5 @@
 This server mainboard has a [WPCM450](https://github.com/neuschaefer/wpcm450/wiki) BMC
-running DELL iDRAC firmware.
+running DELL ~~iDRAC~~ _BMC_ firmware.
 
 ## UART
 
@@ -28,35 +28,61 @@ The UART is run at 115200 baud.
 
 ```
 
-U-Boot 1.2.0 (Oct 27 2009 - 17:26:21) Avocent (0.12.44) Whoville
 
-Board: WPCM450_0b
-DRAM:  128 MB
-Flash: 16 MB
-*** Warning - bad CRC, using default environment
+U-Boot 1.2.0 (Oct 27 2009 - 17:26:21) Avocent (0.12.44) Whoville
 
-In:    serial
-Out:   serial
-Err:   serial
-Net:   
-*** fail to auto-scan ***
-AMEA
-Hit any key to stop autoboot:  0 
-Copying kernel image ... OK
-Copying rootfs image ... OK
-## Booting image at 05100000 ...
-   Image Name:   arm-linux
-   Image Type:   ARM Linux Kernel Image (gzip compressed)
-   Data Size:    1498804 Bytes =  1.4 MB
-   Load Address: 00008000
-   Entry Point:  00008000
-   Verifying Checksum ... OK
-   Uncompressing Kernel Image ... OK
 
-Starting kernel ...
+Board: WPCM450_0b
 
-init started: BusyBox v1.8.2 (2010-05-20 10:34:30 CST)
-starting pid 223, tty '': '/etc/init.d/rcS'
+DRAM:  128 MB
+
+Flash: 16 MB
+
+*** Warning - bad CRC, using default environment
+
+
+In:    serial
+
+Out:   serial
+
+Err:   serial
+
+Net:   
+
+*** fail to auto-scan ***
+
+AMEA
+
+Hit any key to stop autoboot:  0 
+
+Copying kernel image ... OK
+
+Copying rootfs image ... OK
+
+## Booting image at 05100000 ...
+
+   Image Name:   arm-linux
+
+   Image Type:   ARM Linux Kernel Image (gzip compressed)
+
+   Data Size:    1498804 Bytes =  1.4 MB
+
+   Load Address: 00008000
+
+   Entry Point:  00008000
+
+   Verifying Checksum ... OK
+
+   Uncompressing Kernel Image ... OK
+
+
+Starting kernel ...
+
+
+
+init started: BusyBox v1.8.2 (2010-05-20 10:34:30 CST)
+
+starting pid 223, tty '': '/etc/init.d/rcS'
 <========= Start H/W watchdog first... =========>
 waitforaim: AIM started sec:12 usec:898987 ended: sec:13 usec::662013 elapsed:0.763026
 Starting debug for AIMLIB-ipmiSystemCallAgent
@@ -73,47 +99,63 @@ PT: u8NIC_RECEIVE_POLLING_TPS=10
 PT: MAC address = 0:26:b9:8d:1c:7a
 Install bonding module
 aim[385]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 aim[385]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 aim[385]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 aim[385]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 aim[385]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 aim[385]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 aim[385]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 aim[385]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 aim[385]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 aim[385]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 rpc_aim_callback_function_1_svc() - szFunctionName:SystemCallImp nSize:21 nMaxSize: 4
 aim[417]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function GetOEMServiceTag
-
+
+
 rpc_aim_callback_function_1_svc() - returned from pFunctionCallback result:0
 rpc_aim_callback_function_1_svc() - result == SUCCESS, callbackData size: 4
 trueaim[417]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function GetOEMServiceTag
-
+
+
 /etc/sysapps_script/S_3015_PM.sh: line 67: portmap: not found
 /etc/sysapps_script/S_3015_VFK.sh: line 69: /sbin/vfk: not found
 
 ######## start ipmiextd ########
 
 aim[417]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function GetOEMServiceTag
-
+
+
 Log level AVCT_LOG_ERROR enabled
 Log level AVCT_LOG_WARNING enabled
 aim[417]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function GetOEMServiceTag
-
+
+
 aim[467]: getSessionProgID() - could not open session file /tmp/aim/dynamic/sessiontypes/vKVM
-
+
+
 aim[467]: getSessionProgID() - could not open session file /tmp/aim/dynamic/sessiontypes/vMedia
-
+
+
 VDiskHandler() - Invalid device file for interface exiting...
 AddStore() - Failed to open store path ().
 AddStore() - Failed to open store path (/tmp/images).
@@ -124,7 +166,8 @@ rpc_aim_callback_function_1_svc() - returned from pFunctionCallback result:0
 rpc_aim_callback_function_1_svc() - result == SUCCESS, callbackData size: 4
 rpc_aim_callback_function_1_svc() - szFunctionName:SystemCallImp nSize:17 nMaxSize: 4
 aim[417]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function GetOEMServiceTag
-
+
+
 Options supported are ... 
 LOADXML <xmlfile> 
 RUNQUERY <xmlfile> <xpath-query>
@@ -153,16 +196,21 @@ rpc_aim_callback_function_1_svc() - szFunctionName:SystemCallImp nSize:20 nMaxSi
 rpc_aim_callback_function_1_svc() - returned from pFunctionCallback result:0
 rpc_aim_callback_function_1_svc() - result == SUCCESS, callbackData size: 4
 aim[461]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function netGetCurrentIfConfig
-
+
+
 pm[456]: getNetConfig() - could not get current network config, result:-7
-
+
+
 AvmpSend - Client 0, Already closed
-ipmiextd[477]: ipmiext daemon started
+ipmiextd[477]: ipmiext daemon started
+
 aim[417]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function GetOEMServiceTag
-
+
+
 Wait for BMC ready
 aim[417]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function GetOEMServiceTag
-
+
+
 BMC Ready and Fullfw initialization completed
 
 #########################################################
@@ -171,7 +219,8 @@ BMC Ready and Fullfw initialization completed
 Initialization
 Mount path is /tmp/DellFS
 aim[417]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function GetOEMServiceTag
-
+
+
 Check mount path is 
 DellFS is at mtd5
 mas001
@@ -179,7 +228,8 @@ mas101
 MAS001
 MAS101
 aim[417]: rpc_aim_function_execute_1_svc() - could not get function prog ID for function GetOEMServiceTag
-
+
+
 Failed to delete image 0. (2)
 Failed to delete image 0. (2)
 uncompress mas001.img.gz to RAM disk
@@ -575,14 +625,18 @@ error 1
 error 0
 error 1
 SysStatus[1160]: 1970 Previous reboot was due to a firmware watchdog timeout.
-
+
+
 SysStatus[1160]: 1970 RAC:Previous reboot was due to a firmware watchdog timeout.
-
+
+
 
 Please press Enter to activate this console. 
-starting pid 1161, tty '': '/sbin/getty'
 
-login[1161]: root login on 'ttyS0'
+starting pid 1161, tty '': '/sbin/getty'
+
+login[1161]: root login on 'ttyS0'
+
 [WPCM450 ~]$ id
 uid=0(root) gid=0(root)
 [WPCM450 ~]$ 
