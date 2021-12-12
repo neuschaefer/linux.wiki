@@ -10,18 +10,18 @@ system.
 
  function | pin | pin | function
 ----------|-----|-----|--------------
-          |  1  |  13 |
-          |  2  |  14 |
-          |  3  |  15 |
-          |  4  |  16 | PS_ON# (idles at 3.3V)
-          |  5  |  17 |
-          |  6  |  18 | GND
+   ?      |  1  |  13 | ?
+   ?      |  2  |  14 | ?
+   ?      |  3  |  15 | ?
+   ?      |  4  |  16 | PS_ON# (idles at 3.3V)
+   ?      |  5  |  17 | ?
+   ?      |  6  |  18 | GND
    GND    |  7  |  19 | GND
-          |  8  |  20 | GND
+   ?      |  8  |  20 | GND
    N/C    |  9  |  21 | GND
    GND    | 10  |  22 | GND
-   GND    | 11  |  23 |
-   5Vsb   | 12  |  24 |
+   GND    | 11  |  23 | ?
+   5Vsb   | 12  |  24 | ?
 
 The board draws around 500mA on the 5V standby rail.
 
