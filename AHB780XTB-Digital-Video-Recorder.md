@@ -6,7 +6,7 @@ Multiple board revisions exist. My board is marked as `V1.01`.
 
 ## Notable components 
 
-- [Hi3520DRQCV100](https://www.travellinux.com/download/hardware/chipset/hi35xx/Hi3520D／Hi3515A／Hi3515C  H.264编解码处理器用户指南.pdf) SoC
+- [Hi3520DRQCV100](https://www.travellinux.com/download/hardware/chipset/hi35xx/Hi3520D／Hi3515A／Hi3515C%20%20H.264编解码处理器用户指南.pdf) SoC
 - SAMSUNG RAM, 2Gb (256 MiB)
 - MX25L64 flash (8 MiB)
 - [nextchip NVP1918C](http://www.lofty.com.tw/data/nextchip/NVP1918C_brief.pdf) analog video capture chip
