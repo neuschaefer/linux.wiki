@@ -1,6 +1,6 @@
 Satellite TV receivers
 
-- **SoC**: M88CS8001
+- **SoC**: [Montage LZ](http://www.montage-lz.com/index.php/Index/Product/satellite_high.html) M88CS8001
   - **CPU**: 2x MIPS 24KE
   - **Embedded RAM**: 64 MiB
 - **Mainboard**: `HS1168-8001-02(B)`
