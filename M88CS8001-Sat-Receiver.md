@@ -67,8 +67,156 @@ Details:
 ```
 
 
-Code (e.g. in `img`) is loaded at 0x80200000.
+### Load addresses
 
+ partition   | load address
+-------------|---------------------------------------------
+ booloader   | `0x8e200000` (raw from offset 0 to 0x10000)
+ demo        | `0x80008000` (decompressed)
+ img         | `0x80200000` (decompressed)
+ av_cpu      | `0x83e10000` (decompressed)
+
+
+## Boot log
+
+<details>
+
+```
+ROM
+MCPU: version:btinit VER 0.0.5_sym:[hg_160_fe8bc9c83d1d] Build Time:[Sep 24 2019, 17:20:30]C$9BBCCCBBU
+*****************************************
+**  Board: mips CPU: sym - MIPS 24KEc
+**  SOC name  : 0x8080
+**  PACKET type : SIP_68S_DDR2
+*****************************************
+DRAM:  
+DDR is 64MiBytes
+20 MiB
+phy_clk = 405, clk=50
+R_SPIN_CH0_BAUD: 40000009
+
+[0x1c 0x3016].
+ encrypt0 
+
+ load_secondary_core_boot_word : secondary_img_start = 0x83e10000 
+concerto_check_cpu_ready: start
+ ^-^ In main , ebase=0x83e01001, cause=0x38800018, status=0xfc00
+avcpu ver = AVCPU_VERSION:[1139:4c830f2607bd] Build Time:[Oct 23conc9r o9ch0c3_]puTria y: s4a t cpu!
+av_stack_addr = 0x83e00000,  size = 20000
+line=380: av sp: 83dffee8
+concerto_check_cpu_ready: start
+10123**CDU UDQ**: b85f
+[FastLogo][ap_init:735]Entry...
+[FastLogo][_ai_dm_init]Entry...ticks:0
+[FastLogo][_ai_dm_init]set header...ticks:0
+[Fastlogo] Hdmi not init success
+*****************************************
+**  Board: mips CPU: sym - MIPS 24KEc
+**  SOC name  : 0x8080
+**  PACKET type : SIP_68S_DDR2
+*****************************************
+DRAM:  20 MiB
+phy_clk = 405, clk=50
+R_SPIN_CH0_BAUD: 40000009
+
+[0x1c 0x3016].10123
+ 3. sys partition size(free_mem) 11488936
+**CDU UDQ**: b85f
+priv->cfg.p_dem_bus = 0x80722040
+_mt_fe_dmd_cs8k_sat_download_fw[4677]: fw_size = 12436
+**LCK UDQ**: 2f68
+cas_adt_ncs_attach
+0x8cd8884700005007
+
+eve0
+
+-------symphony Clock Dump-------
+Invalid system clock config.
+ret:7 type:0 
+ver:0x8000a005 pkg:0x16
+cpu0_clk=576000000
+cpu1_clk=411000000
+cpu2_clk=0
+ahb_clk=192000000
+apb_clk=82285714
+dma_clk=192000000
+tsi_clk=131000000
+secure_clk=131000000
+vdec_clk=262000000
+display_clk=206000000
+di_clk=262000000
+gpe_clk=206000000
+jpeg_clk=131000000
+aout_clk=262000000
+uart0_clk=27000000
+uart1_clk=27000000
+smc0_clk=405000000
+spi0_clk=405000000
+irda_clk=27000000
+ledkb_clk=27000000
+i2c_clk=82285714
+timer_clk=27000000
+watchdog_clk=27000000
+
+cpu1: ON
+cpu2: ON
+DDR: ON
+DMA: ON
+CRYPTO: ON
+TSI: ON
+TSI-CSA3.0: OFF
+AOUT: ON
+SPDIF: ON
+HDMI: ON
+VBI: ON
+SDVENC: ON
+HDVENC: ON
+GRA: ON
+DISP: ON
+JPEG: ON
+VDEC: ON
+MAC: OFF
+RMII: OFF
+USB0: ON
+USB1: ON
+DEMO-C: OFF
+DEMO-S: Unknown
+PLL_CPU: OFF
+CADC: OFF
+SADC: ON
+ADAC: ON
+VDAC0: OFF
+VDAC1: OFF
+VDAC2: OFF
+VDAC3: ON
+RNG: OFF
+
+reg:0xbf500000 val:0x6202033 
+reg:0xbf500054 val:0x776363 
+reg:0xbf500020 val:0x20000 
+reg:0xbf500024 val:0xf0000 
+reg:0xbf500034 val:0x31 
+reg:0xbf500010 val:0x1117 
+reg:0xbf500014 val:0x101 
+reg:0xbf500018 val:0x3000f0f 
+reg:0xbf50001c val:0x11ff03 
+reg:0xbf157000 val:0x41177000 
+reg:0xbf5d009c val:0x41000000 
+```
+
+</details>
+
+
+## SoC details
+
+### Memory map
+
+   start      | description
+--------------|--------------------------------------
+ `0x80000000` | cache memory
+ `0xa0000000` | non-cache memory
+ `0x9e000000` | flash memory
+ `0xbf000000` | MMIO
 
 ## References
 
