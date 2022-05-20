@@ -9,6 +9,8 @@ Satellite TV receivers
 - **I/O**:
   - **back**: LNB IN, USB type A , HDMI, SCART, "coaxial", RS-232, DC 12V in
   - **front**: IR detector, 7-seg display, buttons (left, right, power), USB type A
+    - Using CT1642 LED/key matrix driver IC
+- **HF frontend**: [Allegro A8304 LNB regulator](https://www.allegromicro.com/en/About-Allegro/News-Room/2013/A8304-Press-Release)
 
 ## UART access
 
@@ -222,3 +224,4 @@ reg:0xbf5d009c val:0x41000000
 
 - [Ascent Communication Technology product page](https://www.ascentcomtec.com/index.php/Solution/detail/id/394.html) with some infos about the SoC
 - [partition table parser](https://gist.github.com/neuschaefer/e08bb42cf108fc96d22b56b04bea0262)
+- [Arduino library for CT1642](https://github.com/arkroan/CT1642)
