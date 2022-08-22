@@ -224,6 +224,6 @@ reg:0xbf5d009c val:0x41000000
 ## References
 
 - [Ascent Communication Technology product page](https://www.ascentcomtec.com/index.php/Solution/detail/id/394.html) with some infos about the SoC
-- [partition table parser](https://gist.github.com/neuschaefer/e08bb42cf108fc96d22b56b04bea0262)
+- [partition table parser](https://github.com/neuschaefer/m88cs8001/blob/main/tools/parse-parttable.py)
 - [Arduino library for CT1642](https://github.com/arkroan/CT1642), [datasheet (in chinese)](http://aitendo3.sakura.ne.jp/aitendo_data/product_img/ic/display/LED/CT1642/CT1642.pdf)
 - [Further research and tools about the SoC](https://github.com/neuschaefer/m88cs8001/wiki)
