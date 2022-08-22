@@ -103,7 +103,8 @@ R_SPIN_CH0_BAUD: 40000009
  load_secondary_core_boot_word : secondary_img_start = 0x83e10000 
 concerto_check_cpu_ready: start
  ^-^ In main , ebase=0x83e01001, cause=0x38800018, status=0xfc00
-avcpu ver = AVCPU_VERSION:[1139:4c830f2607bd] Build Time:[Oct 23conc9r o9ch0c3_]puTria y: s4a t cpu!
+avcpu ver = AVCPU_VERSION:[1139:4c830f2607bd] Build Time:[Oct 23conc9r o9ch0c3_]puTria y: s4a t
+ cpu!
 av_stack_addr = 0x83e00000,  size = 20000
 line=380: av sp: 83dffee8
 concerto_check_cpu_ready: start
@@ -225,3 +226,4 @@ reg:0xbf5d009c val:0x41000000
 - [Ascent Communication Technology product page](https://www.ascentcomtec.com/index.php/Solution/detail/id/394.html) with some infos about the SoC
 - [partition table parser](https://gist.github.com/neuschaefer/e08bb42cf108fc96d22b56b04bea0262)
 - [Arduino library for CT1642](https://github.com/arkroan/CT1642), [datasheet (in chinese)](http://aitendo3.sakura.ne.jp/aitendo_data/product_img/ic/display/LED/CT1642/CT1642.pdf)
+- [Further research and tools about the SoC](https://github.com/neuschaefer/m88cs8001/wiki)
