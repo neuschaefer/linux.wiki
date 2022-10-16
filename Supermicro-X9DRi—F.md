@@ -1,4 +1,4 @@
-The [Supermicro X9DRi-F](https://www.supermicro.com/products/archive/motherboard/x9dri-f) dual-socket server board featuring a [Winbond/Nuvoton WPCM450 BMC](https://github.com/neuschaefer/wpcm450/wiki/) and a 16 MiB flash for BMC firmware.
+The [Supermicro X9DRi-F](https://www.supermicro.com/products/archive/motherboard/x9dri-f) is a dual-socket server board featuring a [Winbond/Nuvoton WPCM450 BMC](https://github.com/neuschaefer/wpcm450/wiki/) and a 16 MiB flash for BMC firmware.
 
 The `BoardID` is 1576
 
