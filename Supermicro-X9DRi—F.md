@@ -171,4 +171,14 @@ stunnel: LOG5[1324:16384]: Configuration successful
 Please press Enter to activate this console. 
 ```
 
-</details
+</details>
+
+
+
+## BIOS flash access
+
+- When driving GPIO 4.0 low, the BMC's SPI clock/data reaches the BIOS flash.
+- BIOS flash CS is connected to the BMC's CS3 (aka. GPIO 2.2). Driving the line
+  manually (via GPIO rather than FIU) works, driving it through FIU also works,
+  if you set SCS3SEL to 0.
+- To rescan the bus under linux, run: `echo spi0.3 > /sys/bus/spi/drivers_probe`
