@@ -10,6 +10,8 @@ scripts/config -d CONFIG_KGDB_KDB                      # disable the interactive
 scripts/config -e CONFIG_MAGIC_SYSRQ                   # allow breaking into the debugger...
 scripts/config -e CONFIG_MAGIC_SYSRQ_SERIAL            #   via the serial port
 scripts/config --set-str CONFIG_CMDLINE "kgdboc=ttyS0" # finally, enable KGDB on /dev/ttyS0
+scripts/config -e CONFIG_DEBUG_INFO_DWARF5             # enable debug info
+scripts/config -e CONFIG_DEBUG_INFO_COMPRESSED_ZLIB    # (make 'em small)
 ```
 
 
