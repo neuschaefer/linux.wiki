@@ -23,6 +23,13 @@ Chips:
 ![bottom of PCB photo](./QIVICON-Home-Base-2-bottom.jpg)
 
 
+### Pinout
+
+The SD5650T V110 comes in a LQFP256 package.
+
+![close-up of SoC, with pin numbers](./QIVICON-Home-Base-2-soc.jpg)
+
+
 ## References
 
 - [Linux tree obtained by GPL request](https://github.com/neuschaefer/linux/tree/vendor/telekom-homebase2)
