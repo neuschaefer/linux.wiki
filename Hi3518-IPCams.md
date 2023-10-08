@@ -6,6 +6,10 @@
   - build zImage+dtb, copy to tftpd root
   - `tftp z; go 80008000`
 
+### CVBS
+
+There's a testpad labeled `TP_CVBS` next to the SoC.
+
 ### U-Boot environment
 
 ```
