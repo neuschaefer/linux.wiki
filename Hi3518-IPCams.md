@@ -30,3 +30,16 @@ ver=U-Boot 2010.06 (Jan 25 2013 - 10:58:11)
 
 Environment size: 293/262140 bytes
 ```
+
+### USB
+
+There is one USB port on the board, used for a RTL Wifi module. The pinout is as follows:
+
+ pin  | signal
+------|----------
+ 1    | GND
+ 2    | D+
+ 3    | D-
+ 4    | Vcc (3.3V)
+
+Note that if you need 5V for your USB device, you need to get it from somewhere else, such as TP_5V0.
