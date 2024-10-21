@@ -134,10 +134,23 @@ Monitor help page
 
 Memory can be dumped by repeatedly issuing `V` commands.
 
+The test (`T`) menu has a few more peek/poke commands.
+
 
 ## Memory map
 
  address  | length    | description
 ----------|-----------|----------------------
-`00000000`| 256 MiB   | flash
+`00000000`| 256 MiB   | flash? (maybe RAM instead?)
 `e0000000`|   1 MiB   | MMIO (relocated by `IMMRBAR`)
+
+
+## Flash layout
+
+ address  | length   | description
+----------|----------|----------------------
+`00000000`|`00008000`| loader 1
+`00008000`|`00078000`| loader 2
+`00080000`|`00f80000`| loader spare (empty)
+`01000000`|`0f000000`| YAFFS file system
+
