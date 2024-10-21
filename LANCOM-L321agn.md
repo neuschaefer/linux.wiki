@@ -1,0 +1,143 @@
+## L-321agn Wireless (AP)
+
+### Ports
+
+- LANCOM console port (RS-232 over mini-DIN 8-pin)
+- 1x Gbit Ethernet, PoE enabled, +1 unpopulated port
+- 12 V DC
+- 1x mPCIe slot (for WLAN), +1 unpopulated slot
+
+
+### Chips
+
+- Freescale [MPC8314E](https://www.nxp.com/docs/en/data-sheet/MPC8314EEC.pdf) SoC - powerpc 32-bit, PowerQUICC II, e300 core
+- 2x NANYA [NT5TU32M16EC-AC](https://static6.arrow.com/aropdfconversion/fb5e7414768d17738f0a2e00005c40150a9a83e4/512mb20ddr220e20die20component20datasheet_u77a.pdf), 512Mb DDR2 SDRAM (128 MiB total)
+- Atheros AR8035-A Ethernet PHY
+- SIPEX SP3238ECA RS-232 Transciever
+- Micron [29F2G08ABAEA](https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/MT29F2G(08,16)AAD,ABD.pdf), 2Gb ONFI NAND flash (256 MiB)
+- TI 550380K HC4060
+- TI LC08A 53K
+
+
+
+
+
+
+### Boot logs
+
+<details><summary>On a device which inexplicably forgot its firmware:</summary>
+
+```
+WDG:
+@C@ 
+memory test:  1 2 3 4 5  OK
+
+Found primary and mirror bbt
+
+NO VALID FIRMWARE!
+
+# FLASHROM-Upload
+| LANCOM L-321agn Wireless (R2)
+| Copyright (C) LANCOM Systems
+| Ver. 4.00.0001 / 12052014 / 132211
+
+Start Xmodem Upload
+...
+
+Receive Error
+
+Upload aborted
+```
+    
+</details>
+
+
+<details>
+<summary>Successful boot</summary>
+    
+```
+WDG:
+@C@ 
+memory test:  1 2 3 4 5  OK
+
+Found primary and mirror bbt
+
+Start firmware #1
+
+ZLoader running..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+Outband-115200 Bit/s OK
+```
+    
+Pressing enter after boot starts the LCOS shell.
+
+</details>
+
+
+## Bootloader shell
+
+Booting with the `DBG` jumper bridged drops you into a little shell and disables the watchdog.
+
+<details><summary>LANCOM Systems Boot-Loader log</summary>
+
+```
+WATCHDOG DISABLED 
+Found primary and mirror bbt
+
+NO VALID FIRMWARE!
+----------------------------------------------
+LANCOM Systems Boot-Loader
+Version 4.00.0001 / 12052014 / 132211
+Copyright (C) 2012 LANCOM Systems GmbH
+ Vendor: LANCOM Systems
+ Oem:    
+ Device: LANCOM L-321agn Wireless (R2)
+ HwId:   NWAPP2
+HW-Release: H, PLD-Release: --
+CCB clock 133MHz, Core clock 400MHz, VCO clock 267MHz, DDR clock 133MHz LBC Clock 33MHz
+Reset cause: 0
+
+Debug-Adapter: absent
+phystop: 08000000, ramfirm_end: 08000000
+Minimum FW/LD version is 8.82/3.41
+Active Firmware: 2
+Bitrate = 115200.8N1
+V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>
+
+Adr = 00000000, Len=0x80
+00000000:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 | ................
+00000010:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00 | ................
+00000020:  00 00 00 00 00 00 00 00  00 01 F9 E0 00 00 00 00 | ................
+00000030:  00 10 00 00 00 10 73 30  00 00 8A 30 48 00 89 F4 | ......s0...0H...
+00000040:  00 02 ED 10 00 00 00 04  00 00 00 00 00 00 00 01 | ................
+00000050:  FE 00 00 00 FE 02 ED 10  FE 00 00 00 00 00 00 00 | ................
+00000060:  34 2E 30 30 3F 00 00 00  00 FF 22 C1 00 00 00 02 | 4.00?.....".....
+00000070:  00 02 ED 10 42 00 00 00  60 00 00 00 60 00 00 00 | ....B...`...`...
+
+V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>
+
+Monitor help page
+-----------------
+ V<adr>  : Dump memory addresses <adr>
+ G       : Start active firmware
+ I       : Version Info
+ U0,U1   : Upload file to Flash-ROM by XMODEM-/CRC
+ R       : Reboot (Warmstart)
+
+ Bx      : Modify outband bitrate
+
+ E ...*  : Erase menu       * = action required
+ F ...   : Firmware menu
+ T ...   : Test menu
+```
+
+</details>
+
+Memory can be dumped by repeatedly issuing `V` commands.
+
+
+## Memory map
+
+ address  | length    | description
+----------|-----------|----------------------
+`00000000`| 256 MiB   | flash
+`e0000000`|   1 MiB   | MMIO (relocated by `IMMRBAR`)
