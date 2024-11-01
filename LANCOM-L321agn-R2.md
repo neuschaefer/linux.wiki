@@ -155,3 +155,10 @@ The test (`T`) menu has a few more peek/poke commands.
 `00080000`|`00f80000`| loader spare (empty)
 `01000000`|`0f000000`| YAFFS file system
 
+
+## LEDs
+
+The board has multiple bi-colored LEDs (red+yellow)
+
+- GPIO 18 (mask 0x2000) seems to be the power LED
+- other LEDs seem to be controlled via SPI
