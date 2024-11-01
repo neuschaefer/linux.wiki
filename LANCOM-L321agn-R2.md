@@ -1,5 +1,7 @@
 ## L-321agn Wireless (AP)
 
+_aka. NWAPP2_
+
 ### Ports
 
 - LANCOM console port (RS-232 over mini-DIN 8-pin)
@@ -17,9 +19,8 @@
 - Micron [29F2G08ABAEA](https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/MT29F2G(08,16)AAD,ABD.pdf), 2Gb ONFI NAND flash (256 MiB)
 - TI 550380K HC4060
 - TI LC08A 53K
-
-
-
+- P16C557: PCIe® 2.0 Clock Generator
+- 2x HC 595A PHCE, [Onsemi MC74HC595A](https://www.onsemi.com/pdf/datasheet/mc74hc595a-d.pdf): 8-Bit Serial-Input/Serial or Parallel-Output Shift Register with Latched 3-State Outputs
 
 
 
