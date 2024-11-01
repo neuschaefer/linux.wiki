@@ -156,9 +156,11 @@ The test (`T`) menu has a few more peek/poke commands.
 `01000000`|`0f000000`| YAFFS file system
 
 
+## Watchdogs
+
+- Internal watchdog: write `0x556c`, `0xaa39` to `0xe000020e`
+- External watchdog: Toggle GPIO 18 (mask 0x2000) by writing to GPDAT (`0xe0000c08`)
+
 ## LEDs
 
-The board has multiple bi-colored LEDs (red+yellow)
-
-- GPIO 18 (mask 0x2000) seems to be the power LED
-- other LEDs seem to be controlled via SPI
+The board has multiple bi-colored LEDs (red+yellow). They seem to be controlled via SPI.
