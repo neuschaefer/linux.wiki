@@ -29,7 +29,14 @@ The SD5650T V110 comes in a LQFP256 package.
 
 ![close-up of SoC, with pin numbers](./QIVICON-Home-Base-2-soc.jpg)
 
+- Pin 10/11: ??
+- Pin 13/14, 16/17: Ethernet (two diffpairs)
+- Pin 93/94: some kind of signal @ 3.3V, 12 MHz sample rate, continually transmitting
+- Pin 177/178: USB?
+
 
 ## References
 
 - [Linux tree obtained by GPL request](https://github.com/neuschaefer/linux/tree/vendor/telekom-homebase2)
+- [Teardown of a different SD5650 device](https://www.edntaiwan.com/teardown-router/)
+- [wikidevi page for huawei/hisilicon](https://wikidevi.wi-cat.ru/HiSilicon)
