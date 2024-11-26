@@ -1,6 +1,4 @@
-## L-321agn Wireless (AP)
-
-_aka. NWAPP2_
+_aka. L-321agn Wireless (R2), L-322agn dual Wireless_
 
 ### Ports
 
@@ -12,16 +10,26 @@ _aka. NWAPP2_
 
 ### Chips
 
+Top side:
+
 - Freescale [MPC8314E](https://www.nxp.com/docs/en/data-sheet/MPC8314EEC.pdf) SoC - powerpc 32-bit, PowerQUICC II, e300 core
 - 2x NANYA [NT5TU32M16EC-AC](https://static6.arrow.com/aropdfconversion/fb5e7414768d17738f0a2e00005c40150a9a83e4/512mb20ddr220e20die20component20datasheet_u77a.pdf), 512Mb DDR2 SDRAM (128 MiB total)
 - Atheros AR8035-A Ethernet PHY
 - SIPEX SP3238ECA RS-232 Transciever
-- Micron [29F2G08ABAEA](https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/MT29F2G(08,16)AAD,ABD.pdf), 2Gb ONFI NAND flash (256 MiB)
-- TI 550380K HC4060
-- TI LC08A 53K
 - P16C557: PCIe® 2.0 Clock Generator
 - 2x HC 595A PHCE, [Onsemi MC74HC595A](https://www.onsemi.com/pdf/datasheet/mc74hc595a-d.pdf): 8-Bit Serial-Input/Serial or Parallel-Output Shift Register with Latched 3-State Outputs
+- TI SNx4HC165 8-bit parrallel-load shit register (marked `HC165 3H6H701`)
+- TI CD54HC221 high-speed CMOS logic dual monostable multivibrator with reset (marked `HJ221 53K`)
+- TI SNx4HC74 dual D-type positive-edge-triggered flip-flops with clear/preset (marked `HC74 3C9Y501`)
+- ADI ADM708 low-cost microprocessor supervisory circuit (NOTE: the watchdog is not present in this variant)
 
+Bottom side:
+- Micron [29F2G08ABAEA](https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/MT29F2G(08,16)AAD,ABD.pdf), 2Gb ONFI NAND flash (256 MiB)
+- TI SNx4LVC08A Quad 2-input AND gates (marked `LC08A 53K`)
+- TI SNx4HC4060 14-stage async binary counter/oscillator (marked `550380K HC4060`)
+  - TODO: investigate, is this the watchdog?
+  - using a RC oscillator. R1=`40C` (?), R2=1Ω
+  - the output of pin 1, 2, or 3 is selected by resistor placement (reset pulse?)
 
 
 ### Boot logs
@@ -142,7 +150,7 @@ The test (`T`) menu has a few more peek/poke commands.
 
  address  | length    | description
 ----------|-----------|----------------------
-`00000000`| 256 MiB   | flash? (maybe RAM instead?)
+`00000000`| 128 MiB   | RAM
 `e0000000`|   1 MiB   | MMIO (relocated by `IMMRBAR`)
 
 
@@ -163,4 +171,17 @@ The test (`T`) menu has a few more peek/poke commands.
 
 ## LEDs
 
-The board has multiple bi-colored LEDs (red+yellow). They seem to be controlled via SPI.
+The board has multiple bi-colored LEDs (A=red + B=green). They seem to be
+controlled via SPI.
+
+
+ U14   | pin |  U15
+-------|-----|-----------
+ LED1A |  A  | LED6A
+&nbsp; |  B  |
+ LED3A |  C  | LED7A
+&nbsp; |  D  | LED8A
+ LED4A |  E  | LED18A
+&nbsp; |  F  |
+ LED5A |  G  | LED19A
+&nbsp; |  H  |
