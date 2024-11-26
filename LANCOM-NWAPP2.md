@@ -29,7 +29,7 @@ Bottom side:
 - TI SNx4HC4060 14-stage async binary counter/oscillator (marked `550380K HC4060`)
   - TODO: investigate, is this the watchdog?
   - using a RC oscillator. R1=`40C` (?), R2=1Ω
-  - the output of pin 1, 2, or 3 is selected by resistor placement (reset pulse?)
+  - the output of pin 1, **2**, or 3 is selected by resistor placement (reset pulse?)
 
 
 ### Boot logs
