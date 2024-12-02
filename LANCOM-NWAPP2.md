@@ -167,6 +167,7 @@ The test (`T`) menu has a few more peek/poke commands.
 ## Watchdogs
 
 - Internal watchdog: write `0x556c`, `0xaa39` to `0xe000020e`
+  - This one isn't actually enabled at boot. Linux stays alive without it.
 - External watchdog: Toggle GPIO 18 (mask 0x2000) by writing to GPDAT (`0xe0000c08`)
 
 ## LEDs
