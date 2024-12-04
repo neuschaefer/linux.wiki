@@ -12,24 +12,26 @@ _aka. L-321agn Wireless (R2), L-322agn dual Wireless_
 
 Top side:
 
-- Freescale [MPC8314E](https://www.nxp.com/docs/en/data-sheet/MPC8314EEC.pdf) SoC - powerpc 32-bit, PowerQUICC II, e300 core
-- 2x NANYA [NT5TU32M16EC-AC](https://static6.arrow.com/aropdfconversion/fb5e7414768d17738f0a2e00005c40150a9a83e4/512mb20ddr220e20die20component20datasheet_u77a.pdf), 512Mb DDR2 SDRAM (128 MiB total)
-- Atheros AR8035-A Ethernet PHY
-- SIPEX SP3238ECA RS-232 Transciever
-- P16C557: PCIe® 2.0 Clock Generator
-- 2x HC 595A PHCE, [Onsemi MC74HC595A](https://www.onsemi.com/pdf/datasheet/mc74hc595a-d.pdf): 8-Bit Serial-Input/Serial or Parallel-Output Shift Register with Latched 3-State Outputs
-- TI SNx4HC165 8-bit parrallel-load shit register (marked `HC165 3H6H701`)
-- TI CD54HC221 high-speed CMOS logic dual monostable multivibrator with reset (marked `HJ221 53K`)
-- TI SNx4HC74 dual D-type positive-edge-triggered flip-flops with clear/preset (marked `HC74 3C9Y501`)
-- ADI ADM708 low-cost microprocessor supervisory circuit (NOTE: the watchdog is not present in this variant)
+- U1: Freescale [MPC8314E](https://www.nxp.com/docs/en/data-sheet/MPC8314EEC.pdf) SoC - powerpc 32-bit, PowerQUICC II, e300 core
+- U5/6: 2x NANYA [NT5TU32M16EC-AC](https://static6.arrow.com/aropdfconversion/fb5e7414768d17738f0a2e00005c40150a9a83e4/512mb20ddr220e20die20component20datasheet_u77a.pdf), 512Mb DDR2 SDRAM (128 MiB total)
+- U22: Atheros AR8035-A Ethernet PHY
+- U21: SIPEX SP3238ECA RS-232 Transciever
+- U11: P16C557, PCIe® 2.0 Clock Generator
+- U14/15: 2x HC 595A PHCE, [Onsemi MC74HC595A](https://www.onsemi.com/pdf/datasheet/mc74hc595a-d.pdf): 8-Bit Serial-Input/Serial or Parallel-Output Shift Register with Latched 3-State Outputs
+- U20: TI SNx4HC165 8-bit parrallel-load shit register (marked `HC165 3H6H701`)
+- U16: TI CD54HC221 high-speed CMOS logic dual monostable multivibrator with reset (marked `HJ221 53K`)
+- U19: TI SNx4HC74 dual D-type positive-edge-triggered flip-flops with clear/preset (marked `HC74 3C9Y501`)
+- U17: ADI ADM708 low-cost microprocessor supervisory circuit (NOTE: the watchdog is not present in this variant)
 
 Bottom side:
-- Micron [29F2G08ABAEA](https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/MT29F2G(08,16)AAD,ABD.pdf), 2Gb ONFI NAND flash (256 MiB)
-- TI SNx4LVC08A Quad 2-input AND gates (marked `LC08A 53K`)
-- TI SNx4HC4060 14-stage async binary counter/oscillator (marked `550380K HC4060`)
-  - TODO: investigate, is this the watchdog?
-  - using a RC oscillator. R1=`40C` (?), R2=1Ω
-  - the output of pin 1, **2**, or 3 is selected by resistor placement (reset pulse?)
+- U7: Micron [29F2G08ABAEA](https://media.digikey.com/pdf/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/MT29F2G(08,16)AAD,ABD.pdf), 2Gb ONFI NAND flash (256 MiB)
+- U10: TI SNx4LVC08A Quad 2-input AND gates (marked `LC08A 53K`)
+- U34: TI SNx4HC4060 14-stage async binary counter/oscillator (marked `550380K HC4060`)
+  - acts as watchdog timer
+  - using a RC oscillator. R1=`40C` (?), R2=1Ω  → 1.75 kHz
+  - the output of pin 1, **2**, or 3 is selected by 10kΩ resistor placement (reset pulse?), goes to both sides of JP5
+    - 4.6s period (toggles every 2.3s), 1.8V
+    - T7 brings it to 3.6V
 
 
 ### Boot logs
@@ -82,9 +84,13 @@ Pressing enter after boot starts the LCOS shell.
 </details>
 
 
-## Bootloader shell
+## Jumpers
 
-Booting with the `DBG` jumper bridged drops you into a little shell and disables the watchdog.
+- Booting with JP3 (`DBG`) bridged drops you into a little shell.
+- Shorting JP5 to ground disables the watchdog.
+
+
+## Bootloader shell
 
 <details><summary>LANCOM Systems Boot-Loader log</summary>
 
@@ -143,7 +149,7 @@ Monitor help page
 
 Memory can be dumped by repeatedly issuing `V` commands.
 
-The test (`T`) menu has a few more peek/poke commands.
+The test (`T`) menu has a few more peek/poke commands, as well as `lspci`.
 
 
 ## Memory map
@@ -186,3 +192,19 @@ controlled via SPI.
 &nbsp; |  F  |
  LED5A |  G  | LED19A
 &nbsp; |  H  |
+
+
+## PCIe
+
+In L-321 devices, only one of the two mini-PCIe slots is populated.
+
+![pinout diagram for mini-PCIe](https://t.rock-chips.com/en/data/markdown/EN/Images/MINI-PCIE_pin_assignment%EF%BC%88PCIe%C3%971%EF%BC%89.png)
+
+
+### Repopulating the second PCIe slot
+
+- Soldering the slot itself is fairly straight-forward, but make sure to test for continuity and shorts.
+- By default, the 3.3V rail (pin 2) isn't active.
+  - Populate L22, which brings 3.3V
+  - Populate C293, C294, C295, as well as C291, C292 to stabilize the 3.3V supply
+- Add some sort of mounting holes (CN19/13 or CN20/15)
