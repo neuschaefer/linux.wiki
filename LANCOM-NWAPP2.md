@@ -172,18 +172,18 @@ The test (`T`) menu has a few more peek/poke commands, as well as `lspci`.
 
 ## GPIOs
 
-The MPC8314E has 32 GPIOs. Their usage on the NWAPP2 board is as follows:
+The MPC8314E has 32 GPIOs. Their usage on the NWAPP2 board is as follows, (#) indicates _active low_ signals:
 
  function                     | GPIO | GPIO | function
 ------------------------------|------|------|------------------------------
- software debug mode          |   0  |  16  |
+ software debug mode (#)      |   0  |  16  |
  &nbsp;                       |   1  |  17  |
  &nbsp;                       |   2  |  18  | watchdog toggle
  SPI GPIO expander: apply     |   3  |  19  |
  &nbsp;                       |   4  |  20  |
  SPI GPIO expander: shift     |   5  |  21  |
- &nbsp;                       |   6  |  22  | PHY reset
- &nbsp;                       |   7  |  23  |
+ &nbsp;                       |   6  |  22  | PHY reset (#)
+ PCIe clockgen reset (#)      |   7  |  23  |
  &nbsp;                       |   8  |  24  |
  &nbsp;                       |   9  |  25  |
  board reset                  |  10  |  26  |
