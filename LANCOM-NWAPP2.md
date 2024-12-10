@@ -170,11 +170,40 @@ The test (`T`) menu has a few more peek/poke commands, as well as `lspci`.
 `01000000`|`0f000000`| YAFFS file system
 
 
+## GPIOs
+
+The MPC8314E has 32 GPIOs. Their usage on the NWAPP2 board is as follows:
+
+ function                     | GPIO | GPIO | function
+------------------------------|------|------|------------------------------
+ software debug mode          |   0  |  16  |
+ &nbsp;                       |   1  |  17  |
+ &nbsp;                       |   2  |  18  | watchdog toggle
+ SPI GPIO expander: apply     |   3  |  19  |
+ &nbsp;                       |   4  |  20  |
+ SPI GPIO expander: shift     |   5  |  21  |
+ &nbsp;                       |   6  |  22  | PHY reset
+ &nbsp;                       |   7  |  23  |
+ &nbsp;                       |   8  |  24  |
+ &nbsp;                       |   9  |  25  |
+ board reset                  |  10  |  26  |
+ &nbsp;                       |  11  |  27  |
+ &nbsp;                       |  12  |  28  |
+ &nbsp;                       |  13  |  29  |
+ &nbsp;                       |  14  |  30  |
+ &nbsp;                       |  15  |  31  |
+
+
+Note that the GPIO numbers correspond to bit numbers in IBM bit order,
+e.g. GPIO 0 = mask 0x80000000, GPIO 18 = mask 0x2000.
+
+
 ## Watchdogs
 
 - Internal watchdog: write `0x556c`, `0xaa39` to `0xe000020e`
   - This one isn't actually enabled at boot. Linux stays alive without it.
 - External watchdog: Toggle GPIO 18 (mask 0x2000) by writing to GPDAT (`0xe0000c08`)
+
 
 ## LEDs
 
