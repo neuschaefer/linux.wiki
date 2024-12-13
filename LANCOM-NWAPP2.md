@@ -207,19 +207,19 @@ e.g. GPIO 0 = mask 0x80000000, GPIO 18 = mask 0x2000.
 
 ## LEDs
 
-The board has multiple bi-colored LEDs (A=red + B=green). They seem to be
-controlled via SPI.
+The board has multiple bi-colored LEDs (A=red + B=green), which are
+controlled by SPI-connected GPIO expanders. `#` indicates active-low.
 
  U14                     | pin |  U15
 -------------------------|-----|-----------------------------
  LED1A (Power)           |  A  | LED6A
-&nbsp;                   |  B  |
- LED3A (WLAN Link)       |  C  | LED7A (ETH)
-&nbsp;                   |  D  | LED8A
- LED4A (WLAN Data)       |  E  | LED18A
-&nbsp;                   |  F  |
- LED5A                   |  G  | LED19A
-&nbsp;                   |  H  |
+ LED1B                   |  B  |
+ LED3A# (WLAN Link)      |  C  | LED7A (ETH)
+ LED3B#                  |  D  | LED8A
+ LED4A (WLAN Data)       |  E  | LED18A# (Power, top)
+ --                      |  F  | LED18B#
+ LED5A                   |  G  | LED19A# (WLAN Link, top)
+&nbsp;                   |  H  | LED19B#
 
 Note: The green part of LED7 (ETH) is directly connected to the Ethernet PHY and doesn't require any software control.
 
