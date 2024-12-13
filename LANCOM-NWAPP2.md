@@ -179,7 +179,7 @@ The MPC8314E has 32 GPIOs. Their usage on the NWAPP2 board is as follows, (#) in
  software debug mode (#)      |   0  |  16  |
  &nbsp;                       |   1  |  17  |
  &nbsp;                       |   2  |  18  | watchdog toggle
- SPI GPIO expander: apply     |   3  |  19  |
+ SPI GPIO expander latch clock|   3  |  19  |
  &nbsp;                       |   4  |  20  |
  SPI GPIO expander: shift     |   5  |  21  |
  &nbsp;                       |   6  |  22  | PHY reset (#)
@@ -210,17 +210,18 @@ e.g. GPIO 0 = mask 0x80000000, GPIO 18 = mask 0x2000.
 The board has multiple bi-colored LEDs (A=red + B=green). They seem to be
 controlled via SPI.
 
+ U14                     | pin |  U15
+-------------------------|-----|-----------------------------
+ LED1A (Power)           |  A  | LED6A
+&nbsp;                   |  B  |
+ LED3A (WLAN Link)       |  C  | LED7A (ETH)
+&nbsp;                   |  D  | LED8A
+ LED4A (WLAN Data)       |  E  | LED18A
+&nbsp;                   |  F  |
+ LED5A                   |  G  | LED19A
+&nbsp;                   |  H  |
 
- U14   | pin |  U15
--------|-----|-----------
- LED1A |  A  | LED6A
-&nbsp; |  B  |
- LED3A |  C  | LED7A
-&nbsp; |  D  | LED8A
- LED4A |  E  | LED18A
-&nbsp; |  F  |
- LED5A |  G  | LED19A
-&nbsp; |  H  |
+Note: The green part of LED7 (ETH) is directly connected to the Ethernet PHY and doesn't require any software control.
 
 
 ## PCIe
