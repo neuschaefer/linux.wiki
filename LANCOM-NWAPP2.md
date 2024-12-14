@@ -181,7 +181,7 @@ The MPC8314E has 32 GPIOs. Their usage on the NWAPP2 board is as follows, (#) in
  &nbsp;                       |   2  |  18  | watchdog toggle
  SPI GPIO expander latch clock|   3  |  19  |
  &nbsp;                       |   4  |  20  |
- SPI GPIO expander: shift     |   5  |  21  |
+ SPI GPIO expander chip sel(#)|   5  |  21  |
  &nbsp;                       |   6  |  22  | PHY reset (#)
  PCIe clockgen reset (#)      |   7  |  23  |
  &nbsp;                       |   8  |  24  |
