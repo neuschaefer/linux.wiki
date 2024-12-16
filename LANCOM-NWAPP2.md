@@ -181,7 +181,7 @@ The MPC8314E has 32 GPIOs. Their usage on the NWAPP2 board is as follows, (#) in
  &nbsp;                       |   2  |  18  | watchdog toggle
  SPI GPIO expander latch clock|   3  |  19  |
  &nbsp;                       |   4  |  20  |
- SPI GPIO expander chip sel(#)|   5  |  21  |
+ SPI GPIO expander CS(#) ???  |   5  |  21  |
  &nbsp;                       |   6  |  22  | PHY reset (#)
  PCIe clockgen reset (#)      |   7  |  23  |
  &nbsp;                       |   8  |  24  |
@@ -194,8 +194,10 @@ The MPC8314E has 32 GPIOs. Their usage on the NWAPP2 board is as follows, (#) in
  &nbsp;                       |  15  |  31  |
 
 
-Note that the GPIO numbers correspond to bit numbers in IBM bit order,
-e.g. GPIO 0 = mask 0x80000000, GPIO 18 = mask 0x2000.
+- Note that the GPIO numbers correspond to bit numbers in IBM bit order,
+  e.g. GPIO 0 = mask 0x80000000, GPIO 18 = mask 0x2000.
+- The GPIO expander doesn't actually seem to require a chip select. The latch clock
+  is enough. LCOS interacts with pin 5 for some reason.
 
 
 ## Watchdogs
