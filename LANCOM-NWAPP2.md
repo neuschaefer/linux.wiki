@@ -240,4 +240,10 @@ In L-321 devices, only one of the two mini-PCIe slots is populated.
   - Populate L22, which brings 3.3V
   - Populate C293, C294, C295, as well as C291, C292 to stabilize the 3.3V supply
 - Add some sort of mounting holes (CN19/13 or CN20/15)
+
+
+### General notes
+
 - If you're going to use power-hungry peripherals such as a graphics card, make sure your power supply is up to the task
+- Mini PCIe cards (e.g. the original ath9k WLAN cards) work under Linux, SATA and USB cards won't
+- Mini PCIe [extenders](https://www.aliexpress.com/item/1005006390299167.html) with a "USB" cable, commonly found on Aliexpress/eBay/etc. may cause a Machine Check Exception during MMIO access
