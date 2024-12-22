@@ -247,3 +247,83 @@ In L-321 devices, only one of the two mini-PCIe slots is populated.
 - If you're going to use power-hungry peripherals such as a graphics card, make sure your power supply is up to the task
 - Mini PCIe cards (e.g. the original ath9k WLAN cards) work under Linux, SATA and USB cards won't
 - Mini PCIe [extenders](https://www.aliexpress.com/item/1005006390299167.html) with a "USB" cable, commonly found on Aliexpress/eBay/etc. may cause a Machine Check Exception during MMIO access
+
+
+
+## Installing custom software
+
+Hardware prerequisites:
+
+- RS-232 cable and LANCOM console adapter ([12€ on eBay](https://www.ebay.de/itm/255522388557))
+- 12V power supply
+- Ethernet cable
+
+Software prerequisites:
+
+- A `powerpc` toolchain. Debian's [`gcc-powerpc-linux-gnu`](https://packages.debian.org/trixie/gcc-powerpc-linux-gnu) package works fine.
+- `make` and `python3`
+- [lancom-flash-tools](https://codeberg.org/neuschaefer/lancom-flash-tools)
+- My [U-Boot fork](https://github.com/neuschaefer/u-boot), branch `nwapp2`
+- My [Linux fork](https://github.com/neuschaefer/linux), branch `mpc83xx`
+- Linux userspace, e.g. [Buildroot](https://buildroot.org/), [Adélie Linux](https://www.adelielinux.org/) or [void-ppc](https://muellers-software.org/void-ppc-support/README)
+  - Note that Adélie and void-ppc are (at least in part) built for PowerPC G3/G4, but the _e300_ processor in this device is based on the 603 (aka. G2).
+- A console client, such as `busybox microcom`, `minicom`, etc.
+- An Xmodem client, such as `sx` from [lrzsz](https://ohse.de/uwe/software/lrzsz.html) or `minicom`
+
+Building U-Boot:
+
+- `cd` _your U-Boot clone_
+- `make lancom_nwapp2_defconfig`
+- `CROSS=powerpc-linux-gnu-`; make CC=${CROSS}gcc LD=${CROSS}ld
+- you should now have a `u-boot.bin` file of roughly half a megabyte
+
+Building lolmon:
+
+- `cd` _your lancom-flash-tools clone_
+- `cd examples`
+- `ln -s` _path to your U-Boot clone_ `uboot`
+- `./uboot.sh`
+- you should now have a `monitor.upx` file, which includes U-Boot
+
+Installing lolmon/U-Boot through the bootloader:
+
+- Connect your RS-232 cable to the device
+- Power it on with the `DBG` jumper set
+- The bootloader debug menu (`V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>`) should appear. If it doesn't, press space a few times
+- Press `u1` to start a XModem-CRC transfer
+- Send `monitor.upx` to the device, through XModem and detach the console client (
+  - Note: The previous two steps may have to be repeated a few times. At least
+    in my setup the first transfer is unlikely to succeed (it just stops at
+    some point). Starting a transfer and letting it time out may help.
+- After the XModem transfer is successful, attach the console client again
+- Optionally, you can verify that your program was installed using the firmware menu (`f`)
+
+Running lolmon/U-Boot:
+
+- Press `g` in the bootloader debug menu, or power the device on without the `DBG` jumper
+- To use `lolmon`, press any key within one second; otherwise U-Boot is automatically started
+- On the U-Boot shell, you may set [various environment variables](https://docs.u-boot.org/en/latest/usage/environment.html) with `setenv` and persist the environment in flash with `saveenv`
+  - For example, for TFTP boot you may want to set `ipaddr`, `serverip` and `bootfile`
+  - The Linux kernel command line is stored in `bootargs`
+  - Automatic boot is configured through `bootdelay` and `bootcmd`
+
+Building Linux:
+
+- cd _your Linux clone_
+- `export ARCH=powerpc`
+- `export CROSS_COMPILE=powerpc-linux-gnu-`
+- `make mpc83xx_defconfig`
+- `make nconfig` to select additional kernel features that you need
+- `make image.fit`
+
+Booting Linux via TFTP:
+
+- Set up a TFTP server
+- Copy `image.fit` into the TFTP server's root and set it world-readable
+- Connect the device to the same network
+- On the U-Boot shell:
+  - `setenv ipaddr 10.0.0.10` (address of the device)
+  - `setenv serverip 10.0.0.1` (address of the TFTP server)
+  - `tftp image.fit`
+    - Note: the filename is unnecessary if you set the `bootfile` variable
+  - `bootm`
