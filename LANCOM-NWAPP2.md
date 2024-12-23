@@ -313,6 +313,7 @@ Building Linux:
 - `export ARCH=powerpc`
 - `export CROSS_COMPILE=powerpc-linux-gnu-`
 - `make mpc83xx_defconfig`
+- optionally `make desktop.config` to apply [desktop](https://lenowo.org/viewtopic.php?t=6) defaults
 - `make nconfig` to select additional kernel features that you need
 - `make image.fit`
 
