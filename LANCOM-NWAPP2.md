@@ -274,6 +274,7 @@ Building U-Boot:
 
 - `cd` _your U-Boot clone_
 - `make lancom_nwapp2_defconfig`
+- `export CROSS_COMPILE=powerpc-linux-gnu-`
 - `CROSS=powerpc-linux-gnu-`; make CC=${CROSS}gcc LD=${CROSS}ld
 - you should now have a `u-boot.bin` file of roughly half a megabyte
 
