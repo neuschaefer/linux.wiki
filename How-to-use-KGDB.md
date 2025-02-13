@@ -31,4 +31,4 @@ $ gdb-multiarch -q vmlinux --ex "target remote localhost:9001".
 
 ## References
 
-- https://www.kernel.org/doc/html/latest/dev-tools/kgdb.html
+- https://www.kernel.org/doc/html/latest/process/debugging/kgdb.html
