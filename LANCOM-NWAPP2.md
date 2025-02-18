@@ -329,3 +329,17 @@ Booting Linux via TFTP:
   - `tftp image.fit`
     - Note: the filename is unnecessary if you set the `bootfile` variable
   - `bootm`
+
+Booting Linux from NAND flash:
+
+- Boot to Linux
+  - `cat /proc/mtd` to verify that Linux knows the _loader-spare_ partition
+  - Transfer `image.fit` to Linux somehow
+  - Write `image.fit` to the _loader-spare_ partition (`/dev/mtdblockN`)
+- To boot once (in U-Boot):
+  - `mtd read loader-spare ${loadaddr} 0 0xf00000` (read 15 MiB from the _loader-spare_ partition into RAM)
+  - `bootm`
+- To configure auto-boot (in U-Boot):
+  - `setenv bootcmd mtd read loader-spare ${loadaddr} 0 0xf00000 \; bootm`
+  - `setenv bootdelay 1`
+  - `saveenv`
