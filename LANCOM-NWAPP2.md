@@ -343,3 +343,5 @@ Booting Linux from NAND flash:
   - `setenv bootcmd mtd read loader-spare ${loadaddr} 0 0xf00000 \; bootm`
   - `setenv bootdelay 1`
   - `saveenv`
+
+NOTE: If you're going to auto-boot U-Boot (without the debug jumper) make sure to keep console output at a normal level. U-Boot loglevel 9 ("debug hardware I/O") can take so long that the watchdog kicks in while U-Boot is still trying to boot.
