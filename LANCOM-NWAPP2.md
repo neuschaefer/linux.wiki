@@ -1,5 +1,7 @@
 _aka. L-321agn Wireless (R2), L-322agn dual Wireless_
 
+This is the redesigned version of the [NWAPP](./LANCOM-NWAPP).
+
 ### Ports
 
 - LANCOM console port (RS-232 over mini-DIN 8-pin)
@@ -305,7 +307,9 @@ Running lolmon/U-Boot:
 - To use `lolmon`, press any key within one second; otherwise U-Boot is automatically started
 - On the U-Boot shell, you may set [various environment variables](https://docs.u-boot.org/en/latest/usage/environment.html) with `setenv` and persist the environment in flash with `saveenv`
   - For example, for TFTP boot you may want to set `ipaddr`, `serverip` and `bootfile`
-  - The Linux kernel command line is stored in `bootargs`
+  - The Linux kernel command line is stored in `bootargs`. Some recommended options:
+    - `console=ttyS0`: Print on the serial port
+    - `panic=30`: reboot half a minute after running into a kernel panic
   - Automatic boot is configured through `bootdelay` and `bootcmd`
 
 Building Linux:
