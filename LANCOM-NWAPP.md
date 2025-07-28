@@ -2,6 +2,8 @@ _aka. L-320agn Wireless, L-321agn Wireless, L-322agn dual Wireless__
 
 This is the original design; for the redesigned version see [NWAPP2](./LANCOM-NWAPP2).
 
+## Hardware
+
 <details> <summary>Pictures</summary>
 
 ![photo, top of PCB](nwapp-top.jpg)
@@ -47,3 +49,96 @@ Bottom side:
 - CN1 is for JTAG, it follows the JTAG/COP pinout:
 
 ![Motorola/Freescale/NXP JTAG/COP pinout diagram](./jtag-cop.jpg)
+
+
+## Firmware
+
+<details><summary>Flash layout</summary>
+
+```
+V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>
+Flashlayout:16MB_Strataflash
+ FE000000      32KiB Loader1
+ FE008000       8KiB Romdscr1
+ FE00A000      24KiB Unused
+ FE010000       8KiB Romdscr2
+ FE012000      24KiB Unused
+ FE018000     160KiB Loader2
+ FE040000     512KiB LCFS
+ FE0C0000     512KiB Config
+ FE140000     512KiB Accounting
+ FE1C0000   14592KiB Firmware
+```
+
+</details>
+
+<details><summary>Menus</summary>
+
+```
+V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>
+
+Monitor help page
+-----------------
+ V<adr>  : Dump memory addresses <adr>
+ G       : Start active firmware
+ I       : Version Info
+ U0,U1   : Upload file to Flash-ROM by XMODEM-/CRC
+ D0,D1   : Download file by XMODEM-128/1K
+ R       : Reboot (Warmstart)
+
+ Bx      : Modify outband bitrate
+
+ E ...*  : Erase menu       * = action required
+ F ...   : Firmware menu
+ T ...   : Test menu
+
+V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>
+
+If you can read this, you have voided your warranty.
+Mon>help
+help> 
+unknown command! type ? for help
+
+Mon>?
+?> 
+fs_list                                           list filesystem contents
+fs_del       <id>                                 delete file <id>
+list_flash                                        detect/list flash roms
+q                                                 Quit
+;                                                 queue commands
+run          <num>                                start firmware #num (0 or 1)
+dbg          <dbg_lvl>                            Set debug level 0..n (default==1)
+rep          <val>; cmd <args> [;cmd <args>] ...  repeat commands n-times
+cb           <addr32>, <data8>                    read and compare byte value from address
+cw           <addr32>, <data16>                   read and compare word value from address
+cl           <addr32>, <data32>                   read and compare long value from address
+rb           <addr32>                             read byte value from address
+rw           <addr32>                             read word value from address
+rl           <addr32>                             read long value from address
+wb           <addr32>,<data8> [,count]            write byte value to address
+ww           <addr32>,<data16> [,count]           write word value to address
+wl           <addr32>,<data32> [,count]           write long value to address
+test_timers                                       test timer system
+test_wdog                                         test watchdog
+v24_status                                        show V24 status lines
+v24_dcd      1|0                                  set V24 DCD signal
+v24_dsr      1|0                                  set V24 DSR signal
+upload                                            upload UPX-File to flash(X-Modem)
+download     start,end                            X-Modem download
+led          num,val                              test LED
+?                                                 Help
+coldboot                                          cold-boot system (if implemented)
+d            [base[,len]]                         dump memory block
+mmu                                               print mmu regs
+clocks                                            print clocks
+map                                               print mappings
+cr           hostbrg,bus,dev,fct,reg [,data32]    read and optionally compare PCI config reg
+cw           hostbrg,bus,dev,fct,reg,val          write PCI config reg
+lspci                                             list PCI devices
+
+Mon>
+```
+
+</details>
+
+

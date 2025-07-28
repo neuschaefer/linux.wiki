@@ -348,4 +348,30 @@ Booting Linux from NAND flash:
   - `setenv bootdelay 1`
   - `saveenv`
 
-NOTE: If you're going to auto-boot U-Boot (without the debug jumper) make sure to keep console output at a normal level. U-Boot loglevel 9 ("debug hardware I/O") can take so long that the watchdog kicks in while U-Boot is still trying to boot.
+NOTE: If you're going to auto-boot U-Boot (without the debug jumper) make sure
+to keep console output at a normal level. U-Boot loglevel 9 ("debug hardware
+I/O") can take so long that the watchdog kicks in while U-Boot is still trying
+to boot.
+
+Booting from NVMe
+
+- Install an NVMe disk to one of the PCIe slots (normally intended for WiFi cards)
+- Configure Buildroot:
+  - Enable _/dev management_ using eudev (in _System configuration_)
+  - Enable `petitboot` (in _Target packages_ -> _System tools_)
+  - Make sure that `BR2_TARGET_GENERIC_GETTY` is off (_Run a getty (login prompt) after boot_, in _System configuration_)
+  - Disable `BR2_PACKAGE_EUDEV_ENABLE_HWDB` do save a good chunk of space
+  - Enable `e2fsprogs` (in _Target packages_ -> _Filesystem and flash utilities_)
+- Configure and build Linux (mostly as above)
+  - `make mpc83xx_defconfig nvme-server.config`
+  - `make image.fit`
+- Install Linux to NAND flash as documented above. This will act as another bootloader stage between U-Boot and the final kernel.
+- `setenv bootcmd 'mtd read loader-spare ${loadaddr} 0 0xf00000; sleep 0.2; bootm'`
+
+- Boot the new
+- Boot to Buildroot and install Adélie Linux
+  - `fdisk` and `mkfs.ext4` to partition the NVMe disk: 1 GiB `/boot` (ext4) + the rest `/` (ext4) recommended
+  - [Download](https://www.adelielinux.org/download/) a rootfs and unpack it to the newly created `/` partition
+  - chroot into the new system, set your hostname and password
+  - install a kernel (TODO), grub (
+  - reboot
