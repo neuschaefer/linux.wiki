@@ -8,6 +8,8 @@
 
 - U1: MStar MSD9WB7GX
 - U4/U5: RAM, e.g. HY5PS121621C, 128 MiB total
+- U6 (under the CI slot): parallel NAND flash
+- U10: MX25L512 SPI flash (64 KiB)
 
 
 ## References

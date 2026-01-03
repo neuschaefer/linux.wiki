@@ -279,8 +279,9 @@ Building U-Boot:
 - `export CROSS_COMPILE=powerpc-linux-gnu-`
 - `CROSS=powerpc-linux-gnu-`; make CC=${CROSS}gcc LD=${CROSS}ld
 - you should now have a `u-boot.bin` file of roughly half a megabyte
+- depending on the U-Boot branch, you may also have a `u-boot.upx` that be installed directly
 
-Building lolmon:
+Building lolmon (optional):
 
 - `cd` _your lancom-flash-tools clone_
 - `cd examples`
@@ -293,11 +294,13 @@ Installing lolmon/U-Boot through the bootloader:
 - Connect your RS-232 cable to the device
 - Power it on with the `DBG` jumper set
 - The bootloader debug menu (`V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>`) should appear. If it doesn't, press space a few times
-- Press `u1` to start a XModem-CRC transfer
-- Send `monitor.upx` to the device, through XModem and detach the console client (
+- Type `u1` to start a XModem-CRC transfer
+- Send `monitor.upx`/`u-boot.upx` to the device, through XModem and detach the console client
+  - Example command: `sx -k monitor.upx </dev/ttyUSB0 >/dev/ttyUSB0`
   - Note: The previous two steps may have to be repeated a few times. At least
     in my setup the first transfer is unlikely to succeed (it just stops at
     some point). Starting a transfer and letting it time out may help.
+  - To get the debug menu prompt back, press _space_ until it shows up
 - After the XModem transfer is successful, attach the console client again
 - Optionally, you can verify that your program was installed using the firmware menu (`f`)
 
