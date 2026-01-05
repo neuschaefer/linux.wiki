@@ -43,7 +43,8 @@ Bottom side:
 
 ### Internal connectors
 
-- JP1500 (`D`) is the debug jumper.
+- JP1500 (`D`) is the debug jumper. Setting it causes the bootloader to skip
+  the memory test and start the main menu instead of any installed firmware.
 - CN1500 is for flash access
 - CN1501 ?
 - CN1 is for JTAG, it follows the JTAG/COP pinout:
@@ -53,7 +54,7 @@ Bottom side:
 
 ## Firmware
 
-<details><summary>Flash layout</summary>
+### Flash layout
 
 ```
 V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>
@@ -70,9 +71,7 @@ Flashlayout:16MB_Strataflash
  FE1C0000   14592KiB Firmware
 ```
 
-</details>
-
-<details><summary>Menus</summary>
+### Main menu
 
 ```
 V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>
@@ -91,7 +90,86 @@ Monitor help page
  E ...*  : Erase menu       * = action required
  F ...   : Firmware menu
  T ...   : Test menu
+```
 
+</details>
+
+
+### Dumping memory
+
+Memory (both RAM and flash) can be dumping with two simple scripts:
+
+<details><summary>decode.py</summary>
+
+```python
+#!/usr/bin/python3
+import re, argparse
+
+LINE = re.compile("(........):  (.. .. .. .. .. .. .. ..  .. .. .. .. .. .. .. ..) | ................")
+MiB = 1024 ** 2
+
+def main(i, o):
+    buf = bytearray()
+    start = None
+    for line in i:
+        if 'L2Ldr: exception #' in line: break
+        if m := LINE.match(line):
+            addr = int(m.group(1), 16)
+            if not start:
+                start = addr
+                print(f"Start: {start:#x}")
+            offset = addr - start
+            data = bytes.fromhex(m.group(2))
+            if len(buf) < offset:
+                buf += b'\0' * (offset - len(buf))
+            if len(buf) != offset:
+                print("vorwärts immer, rückwärts nimmer!")
+                break
+            buf += data
+    l = len(buf)
+    print(f"Got {l} ({l:#x}) bytes, {l / MiB:.4} MiB")
+    o.write(buf)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description="decode LANCOM bootloader output")
+    parser.add_argument('log', help='log file to read')
+    parser.add_argument('bin', help='binary file to write')
+    args = parser.parse_args()
+    i = open(args.log, 'r')
+    o = open(args.bin, 'wb')
+    main(i, o)
+```
+
+</details>
+
+<details><summary>trigger.sh</summary>
+
+```sh
+#!/bin/sh
+printf "V$1\r"
+while sleep 0.1; do printf '\r'; done
+```
+
+</details>
+
+which are then invoked like this:
+
+```sh
+./trigger.sh 0 | microcom -s 115200 /dev/ttyUSB0 | tee ram.log
+./trigger.sh FE000000 | microcom -s 115200 /dev/ttyUSB0 | tee flash.log
+./decode.py ram.log ram.bin
+./decode.py flash.log flash.bin
+```
+
+
+### Test menu
+
+The test menu can be entered by pressing `t` in the main menu.
+It offers a shell-like interface, rather than the single-letter commands in the
+main menu.
+
+```
 V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>
 
 If you can read this, you have voided your warranty.
@@ -139,6 +217,77 @@ lspci                                             list PCI devices
 Mon>
 ```
 
-</details>
+
+#### `fs_list`
+
+The file system uses numerical tags instead of names:
+
+```
+Mon>fs_list
+fs_list>
+FE040004: ID 5, len 00000039
+FE040040: ID 4, len 00000072
+FE0400B5: ID 1, len 0000E29F
+FE04E357: ID 12, len 0000068B
+FE04E9E5: ID 41, len 0000068B
+FE04F073: ID 43, len 0000029C
+FE04F312: ID 47, len 000000F1
+FE04F406: ID 3, len 00000074
+FE04F47D: ID A9, len 00001216
+FE050696: ID D, len 00000004
+FE068FEE: ID 6, len 0000B850
+FE07595B: ID C7, len 000007A9
+FE076107: <END>
+```
 
 
+## GPIOs
+
+_GPIODAT = 0xe0000c08_
+
+| number | mask        | device | description                      |
+|--------|-------------|--------|----------------------------------|
+|  2     |`0x2000_0000`|        | bitbanged latch                  |
+|  5     |`0x0400_0000`|        | bitbanged clock                  |
+| 16     |`0x0000_8000`| JP1500 | debug status (active low)        |
+| 17     |`0x0000_4000`| SW1500 | reset button (active low)        |
+| 18     |`0x0000_2000`|        | something related to SPI         |
+| 20     |`0x0000_0800`|        | bitbanged data                   |
+| 21     |`0x0000_0400`|        | RS-232 DCD active                |
+| 22     |`0x0000_0200`|        | RS-232 DSR active                |
+
+The MPC8314E has 32 GPIOs. Their usage on the NWAPP2 board is as follows, (#) indicates _active low_ signals:
+
+
+### Bitbanged shift register
+
+An 8-bit shift register is bitbanged through GPIO 2/5/20. Bits are transmitted
+MSB-first, in the following steps:
+
+- clock, latch, data = 0
+- for every bit:
+  - data = bit
+  - clock = 1
+  - clock = 0
+- latch = 1
+- latch = 0
+
+| number | mask |default| description                              |
+|--------|------|-------|------------------------------------------|
+|  0     |`0x01`|  1    |                                          |
+|  1     |`0x02`|  1    |                                          |
+|  2     |`0x04`|  0    |                                          |
+|  3     |`0x08`|  1    |                                          |
+|  4     |`0x10`|  1    |                                          |
+|  5     |`0x20`|  0    |                                          |
+|  6     |`0x40`|  0    | board reset                              |
+|  7     |`0x80`|  0    |                                          |
+
+
+### LEDs
+
+The LEDs are connected to the shift registers U1500/U1501, which are driven
+through the SoC's SPI controller. LANCOM's bootloader configures the SPI
+controller to use 16-bit words, so that a single word-write to the SPI transmit
+register at `0xe0007030` sets the LED pattern. The shift registers do not have
+a latch pin, so any changes come into effect immediately.
