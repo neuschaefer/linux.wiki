@@ -199,6 +199,44 @@ I guess they don't want curious eyes on their _digital content distribution syst
 
 [VideoCore 4]: https://github.com/hermanhermitage/videocoreiv/wiki/Getting-started
 
+<details><summary>Some differences can be observed when the box is booted with a µSD card inserted</summary>
+
+```diff
+--- boot.log	2026-01-23 23:28:39.503777445 +0100
++++ boot-sd.log	2026-01-24 19:12:10.753524834 +0100
+@@ -1,4 +1,4 @@
+-ÿÿ
++ÿ
+ ********************************************************************************
+ CAPRI Loader (version = 0.2) started. Built date: Aug 31 2012 Time 17:21:35
+ ********************************************************************************
+@@ -7,12 +7,8 @@
+ Loading image!
+ Attempting SDCard_Load.
+ reset the host controller, status 0x2
+-reset the host controller, status 0x3
+-CBOOT_Flash_init failed.
+-reset the host controller, status 0x3
+-reset the host controller, status 0x3
+-CBOOT_Flash_init failed.
+-SDCard_Load: 1
++Power setting offset=0x28, value=0xf00
++SDCard_Load: 3
+ p1 starts at 16
+ p2 starts at 400
+ ver: 5, 6
+@@ -64,8 +60,6 @@
+ secure; no flashIn:    serial
+ Out:   serial
+ Err:   serial
+-Card did not respond to voltage select!
+-MMC init failed
+ Auto-detected LDO daughtercard
+ 
+ CPU Info:
+```
+
+</details>
 
 <details><summary>Considering the prospect of a JTAG port, I soldered the whole debug connector</summary>
 
