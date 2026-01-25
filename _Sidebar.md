@@ -22,9 +22,9 @@ Cameras/DVRs (HiSilicon):
 - [[QIVICON Home Base 2]]
 
 TVs and set-top boxes:
+- [[Roku 3]]
 - [Montage M88CS8001](M88CS8001-Sat-Receiver)
 - [[Vestel 17MB211S]]&nbsp;([NT72563](Novatek-NT72563)), [17MB61](Vestel-17MB61)
-- [[Roku 3]]
 - [M7T75B-ZC01-01](M7T75B—ZC01—01)
 
 Linux:
