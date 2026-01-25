@@ -1,47 +1,38 @@
+<img alt="picture of the black Roku 3 device with 'sky' written on it, power supply attached" src="Roku-3/device.jpg" width="30%" align="right"/>
+
 I recently (20256-01-24) picked up a [Sky]-branded [Roku 3] set-top box.
 
 [Sky]: https://en.wikipedia.org/wiki/Sky_Deutschland
 [Roku 3]: https://en.wikipedia.org/wiki/Roku
 
-<details><summary>picture of the black Roku 3 device with "sky" written on it, power supply attached</summary>
-
-![](Roku-3/device.jpg)
-
-</details>
 
 
 ## Debug port
 
 The underside has a ring of rubber, so I felt for holes in the plastic beneath
-the rubber. I found three screws (as expected), and one debug port.
+the rubber. I found three screws (as expected), and one debug port: a 2x10
+array of test points, all of which are labelled.
 
-<details><summary>photo of underside of the device, holes cut into rubber feet, exposing a screw and a 2x10 array of test points</summary>
+<details><summary>picture of rubber feet exposing the debug port</summary><img src="Roku-3/rubber.jpg"/></details>
 
-![](Roku-3/rubber.jpg)
+<img src="Roku-3/testpoints.jpg" alt="picture of testpoints with labels" width="30%" align="right"/>
 
-</details>
+I probed around and found an interesting signal on TP13.
 
-<details><summary>photo, every testpoint is labelled</summary>
-
-![](Roku-3/testpoints.jpg)
-
-</details>
-
-<details><summary>I probed around and found an interesting signal on TP13</summary>
-
-![photo of probe attached to TP13](Roku-3/probe.jpg)
-![photo of digital oscilloscope with blocky waveform](Roku-3/waveform.jpg)
-
-</details>
+<details><summary>photo of probe attached to TP13</summary><img src="Roku-3/probe.jpg"/></details>
 
 The signal had 1.8V of amplitude, a regular and pretty square-like waveform,
 and a bit rate of about 6 per 50 µs, which come out to 120000 baud, close
 enough to the typical 115200.
 
+## Boot log
+
 Thanks to the [Glasgow Interface Explorer]'s level shifters, I could faily
 easily capture the boot log:
 
 [Glasgow Interface Explorer]: https://glasgow-embedded.org/latest/intro.html
+
+<img alt="photo of digital oscilloscope with blocky waveform" src="Roku-3/waveform.jpg" align="right" width="30%"/>
 
 <details><summary>boot log</summary>
 
@@ -181,13 +172,13 @@ Uncompressing Linux... done, booting the kernel.
 </details>
 
 It starts with a "CAPRI Loader" and a "CAPRI Preuboot", which seems to
-initialize some PLL init or something (potentially for the DRAM controller).
+initialize some PLL or something (potentially for the DRAM controller).
 Then, U-Boot is started, reporting 384 MiB of RAM (out of 512, one can expect -
 the board has two RAM chips of 2 Gbit each). Quite nonchalantly it announces:
 `Enabling VC4 JTAG` and `Booting VideoCore at 0xc0000200.`
 
-The [VideoCore 4] is also the boot and management processor in the Broadcom
-SoCs used in Raspberry Pis, but this is a different SoC, the BCM11130.
+The Broadcom [VideoCore 4] is also the SoC family used in Raspberry Pis, but
+this is a different SoC, the BCM11130.
 
 Finally U-Boot loads Linux. There's no explicit indication that one could
 interrupt the boot flow.
@@ -238,12 +229,12 @@ I guess they don't want curious eyes on their _digital content distribution syst
 
 </details>
 
-<details><summary>Considering the prospect of a JTAG port, I soldered the whole debug connector</summary>
+<img alt="photo after soldering everything" src="Roku-3/header.jpg" width="30%" align="right"/>
 
-![photo after soldering one row](Roku-3/solder1row.jpg)
-![photo after soldering everything](Roku-3/header.jpg)
+Considering the prospect of a JTAG port, I soldered the whole debug connector.
 
-</details>
+<details><summary>photo after soldering one row</summary><img src="Roku-3/solder1row.jpg"/></details>
+
 
 
 ## Further research
