@@ -1,6 +1,8 @@
-<img alt="picture of the black Roku 3 device with 'sky' written on it, power supply attached" src="Roku-3/device.jpg" width="30%" align="right"/>
-
 I recently (20256-01-24) picked up a [Sky]-branded [Roku 3] set-top box.
+
+<img alt="picture of the black Roku 3 device with 'sky' written on it, power supply attached" src="Roku-3/device.jpg" width="45%"/>
+<img src="Roku-3/testpoints.jpg" alt="picture of testpoints with labels" width="45%"/>
+
 
 [Sky]: https://en.wikipedia.org/wiki/Sky_Deutschland
 [Roku 3]: https://en.wikipedia.org/wiki/Roku
@@ -9,21 +11,21 @@ I recently (20256-01-24) picked up a [Sky]-branded [Roku 3] set-top box.
 
 ## Debug port
 
+<img alt="photo of digital oscilloscope with blocky waveform" src="Roku-3/waveform.jpg" align="right" width="30%"/>
+
 The underside has a ring of rubber, so I felt for holes in the plastic beneath
 the rubber. I found three screws (as expected), and one debug port: a 2x10
 array of test points, all of which are labelled.
 
-<details><summary>picture of rubber feet exposing the debug port</summary><img src="Roku-3/rubber.jpg"/></details>
-
-<img src="Roku-3/testpoints.jpg" alt="picture of testpoints with labels" width="30%" align="right"/>
-
 I probed around and found an interesting signal on TP13.
-
-<details><summary>photo of probe attached to TP13</summary><img src="Roku-3/probe.jpg"/></details>
 
 The signal had 1.8V of amplitude, a regular and pretty square-like waveform,
 and a bit rate of about 6 per 50 µs, which come out to 120000 baud, close
 enough to the typical 115200.
+
+Additional photos: [rubber feet exposing the debug port](Roku-3/rubber.jpg),
+[probe attached to TP13](Roku-3/probe.jpg)
+
 
 ## Boot log
 
@@ -31,8 +33,6 @@ Thanks to the [Glasgow Interface Explorer]'s level shifters, I could faily
 easily capture the boot log:
 
 [Glasgow Interface Explorer]: https://glasgow-embedded.org/latest/intro.html
-
-<img alt="photo of digital oscilloscope with blocky waveform" src="Roku-3/waveform.jpg" align="right" width="30%"/>
 
 <details><summary>boot log</summary>
 
@@ -229,15 +229,138 @@ I guess they don't want curious eyes on their _digital content distribution syst
 
 </details>
 
-<img alt="photo after soldering everything" src="Roku-3/header.jpg" width="30%" align="right"/>
-
 Considering the prospect of a JTAG port, I soldered the whole debug connector.
 
-<details><summary>photo after soldering one row</summary><img src="Roku-3/solder1row.jpg"/></details>
+Photos: [after soldering one row](Roku-3/solder1row.jpg) and [after soldering everything](Roku-3/header.jpg).
 
+
+## JTAG
+
+<img alt="flying header with JTAG signals and UART TX attached" src="Roku-3/jtag.jpg" align="right" width="30%"/>
+
+Glasgow's JTAG applets quickly found the JTAG pinout (`jtag-pinout`) and told
+me what it is (`jtag-probe`, `arm-debug`):
+
+<details><summary>Glasgow detection logs</summary>
+
+```
+$ glasgow run jtag-probe -V A=1.80,B=1.80 --tck A4 --tms A7 --tdi A6 --tdo A3 --trst B7
+I: g.hardware.device: generating bitstream ID bd88e1d25e2999bfbafc94c7719e710e
+I: g.hardware.assembly: port A voltage set to 1.8 V
+I: g.hardware.assembly: port B voltage set to 1.8 V
+I: g.cli: running handler for applet 'jtag-probe'
+I: g.applet.interface.jtag_probe: shifted 32-bit DR=<11101110001000000000010111010010>
+I: g.applet.interface.jtag_probe: shifted 4-bit IR=<1000>
+I: g.applet.interface.jtag_probe: discovered 1 TAPs
+I: g.applet.interface.jtag_probe: TAP #0: IR[4] IDCODE=0x4ba00477
+I: g.applet.interface.jtag_probe: manufacturer=0x23b (ARM Ltd) part=0xba00 version=0x4
+
+$ glasgow run debug-arm -V A=1.80,B=1.80 --tck A4 --tms A7 --tdi A6 --tdo A3 --trst B7
+W: g.applet.debug.arm.jtag: applet is PREVIEW QUALITY and may CORRUPT DATA
+I: g.hardware.device: device already has bitstream ID bd88e1d25e2999bfbafc94c7719e710e
+I: g.hardware.assembly: port A voltage set to 1.8 V
+I: g.hardware.assembly: port B voltage set to 1.8 V
+I: g.cli: running handler for applet 'debug-arm'
+I: g.applet.debug.arm.jtag: AP #0: IDR=0x44770001
+I: g.applet.debug.arm.jtag: designer=0x23b (ARM Ltd) class=0x8 (MEM-AP) type=0x1 (unknown) variant=0x0 revision=0x4
+I: g.applet.debug.arm.jtag: AP #1: IDR=0x24770002
+I: g.applet.debug.arm.jtag: designer=0x23b (ARM Ltd) class=0x8 (MEM-AP) type=0x2 (unknown) variant=0x0 revision=0x2
+I: g.applet.debug.arm.jtag: AP #2: IDR=0x14760010
+I: g.applet.debug.arm.jtag: designer=0x23b (ARM Ltd) class=0x0 (none) type=0x0 (unknown) variant=0x1 revision=0x1
+```
+
+</details>
+
+I initially expected to find the barely-documented [VPU JTAG interface], but to
+my pleasant surprise it's a relatively normal ARM JTAG (`IDCODE=0x4ba00477`),
+exposing two MEM-APs and one JTAG-AP:
+
+| AP | IDR        |  class     | type       | comments                                        |
+|----|------------|------------|------------|-------------------------------------------------|
+| #0 |`0x44770001`| 8, MEM-AP  | 1, AHB     | main memory access                              |
+| #1 |`0x24770002`| 8, MEM-AP  | 2, APB     | supposedly Coresight _Private Peripheral Bus_   |
+| #2 |`0x14760010`| 0, none    | 0, JTAG-AP | OpenOCD complains about missing dbgbase         |
+
+
+I set up Glasgow to connect to the UART and the JTAG port at the same time:
+
+```
+glasgow multi jtag-openocd -V 1.8 --tck A4 --tms A7 --tdi A6 --tdo A3 --trst B7 tcp:localhost:9999 \
+           ++ uart --rx A0 socket tcp:localhost:2222
+```
+
+
+Thanks to a [blogpost on starlabs.sg], I got some info out of OpenOCD.
+
+<details><summary>OpenOCD config and output</summary>
+
+config:
+
+```
+gdb_port
+
+adapter driver remote_bitbang
+remote_bitbang port 9999
+remote_bitbang host localhost
+#remote_bitbang use_remote_sleep on
+adapter speed 10
+
+set _CHIPNAME bcm11130
+
+reset_config srst_only
+
+jtag newtap $_CHIPNAME cpu -expected-id 0x4ba00477 -irlen 4
+dap create $_CHIPNAME.dap -chain-position $_CHIPNAME.cpu
+$_CHIPNAME.dap apcsw 0x200000
+
+target create $_CHIPNAME.ahb mem_ap -dap $_CHIPNAME.dap -ap-num 0
+target create $_CHIPNAME.apb mem_ap -dap $_CHIPNAME.dap -ap-num 1
+target create $_CHIPNAME.cpu cortex_a -dap $_CHIPNAME.dap -ap-num 2
+#target create $_CHIPNAME.cpu cortex_a -dap $_CHIPNAME.dap -coreid 0 -dbgbase 0x3fe12000
+init
+
+targets $_CHIPNAME.ahb
+```
+
+info about APs:
+
+```
+Open On-Chip Debugger
+> dap info 0
+AP # 0x0
+		AP ID register 0x44770001
+		Type is MEM-AP AHB3
+MEM-AP BASE 0xffffffff
+		No ROM table present
+
+> dap info 1
+JTAG-DP STICKY ERROR
+AP # 0x1
+		AP ID register 0x24770002
+		Type is MEM-AP APB2 or APB3
+MEM-AP BASE 0x80000000
+		ROM table in legacy format
+		Component base address 0x80000000
+		Can't read component, the corresponding core might be turned off
+
+> dap info 2
+AP # 0x2
+		AP ID register 0x14760010
+		Type is JTAG-AP
+
+>
+```
+
+</details>
+
+Unfortunately, any reads from AP #0 fail with _JTAG-DP STICKY ERROR_.
+
+
+[blogpost on starlabs.sg]: https://starlabs.sg/blog/2025/11-breaking-into-a-brother-mfc-j1010dw/
+[VPU JTAG interface]: https://github.com/hermanhermitage/videocoreiv/wiki/JTAG
 
 
 ## Further research
 
 - Finding UART RX and possibly interrupting the boot flow
-- Finding VC4 JTAG, and figuring out how it works
+- diving into ARM ADIv5 to better understand the problems
