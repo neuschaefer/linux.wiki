@@ -1,11 +1,14 @@
-The QIVICON Home Base 2 was sold by Telekom in Germany, and developed by Huawei.
+<img alt="photo of the device" src="https://www.digitalzimmer.de/wp-content/uploads/2016/08/QIVICON-Home-Base-2-672x372.jpg" width="30%" align="right"/>
 
-![photo of the device](https://www.digitalzimmer.de/wp-content/uploads/2016/08/QIVICON-Home-Base-2-672x372.jpg)
+The QIVICON Home Base 2 was sold by Telekom in Germany, and developed by Huawei.
 
 (_Photo from [digitalzimmer.de](https://www.digitalzimmer.de/artikel/news/qivicon-home-base-2-sonos/)_)
 
 
 ## Internals
+
+<img alt="bottom of PCB photo" src="QIVICON-Home-Base-2-bottom.jpg" width="30%" align="right"/>
+<img alt="top of PCB photo" src="QIVICON-Home-Base-2-top.jpg" width="30%" align="right"/>
 
 Chips:
 
@@ -19,15 +22,12 @@ Chips:
 - P24JPVSK
 - HM-MOD-UART-AW-SH-2 module
 
-![top of PCB photo](./QIVICON-Home-Base-2-top.jpg)
-![bottom of PCB photo](./QIVICON-Home-Base-2-bottom.jpg)
-
 
 ### Pinout
 
-The SD5650T V110 comes in a LQFP256 package.
+<img alt="close-up of SoC, with pin numbers" src="QIVICON-Home-Base-2-soc.jpg" width="50%" align="right"/>
 
-![close-up of SoC, with pin numbers](./QIVICON-Home-Base-2-soc.jpg)
+The SD5650T V110 comes in a LQFP256 package.
 
 - Pin 10/11: ??
 - Pin 13/14, 16/17: Ethernet (two diffpairs)
