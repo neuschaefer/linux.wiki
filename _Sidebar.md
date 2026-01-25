@@ -5,8 +5,8 @@ Servers/BMCs:
 - Supermicro [X8DTT](Supermicro-X8DTT-family), [X9DRi-F](Supermicro-X9DRi—F), [X9SCI-LN4F](Supermicro-X9SCI-LN4F-(BMC-side)) [X9SCL+-F](Supermicro-X9SCL+–F)
 
 PowerPC:
-- LANCOM [NWAPP](LANCOM-NWAPP), [NWAPP2](LANCOM-NWAPP2)
-- [HP 408964-001](HP-408964—001-KVM-switch)
+- [LANCOM NWAPP](LANCOM-NWAPP), [NWAPP2](LANCOM-NWAPP2)
+- [HP 408964-001](HP-408964—001-KVM-switch) KVM switch
 - [Extreme Networks WS-AP3825i](Extreme-Networks-WS—AP3825i)
 - [[Wii Linux]]
 

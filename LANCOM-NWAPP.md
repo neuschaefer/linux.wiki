@@ -4,19 +4,10 @@ This is the original design; for the redesigned version see [NWAPP2](./LANCOM-NW
 
 ## Hardware
 
-<details> <summary>Pictures</summary>
-
-![photo, top of PCB](nwapp-top.jpg)
-
-_LANCOM NWAPP.E0, top side_
-
-![photo, bottom of PCB](nwapp-bottom.jpg)
-
-_LANCOM NWAPP.E0, bottom side_
-
-</details>
-
 ### Ports
+
+<img alt="photo, top of PCB" src="nwapp-top.jpg" width="30%" align="right"/>
+
 
 - LANCOM console port (RS-232 over mini-DIN 8-pin)
 - 10/100/1000 Mbit/s Ethernet port
@@ -26,6 +17,8 @@ _LANCOM NWAPP.E0, bottom side_
 
 
 ### Chips
+
+<img alt="photo, bottom of PCB" src="nwapp-bottom.jpg" width="30%" align="right"/>
 
 Top side:
 
@@ -46,13 +39,13 @@ Bottom side:
 
 ### Internal connectors
 
+<img title="Motorola/Freescale/NXP JTAG/COP pinout diagram" src="jtag-cop.jpg" width="30%" align="right"/>
+
 - JP1500 (`D`) is the debug jumper. Setting it causes the bootloader to skip
   the memory test and start the main menu instead of any installed firmware.
 - CN1500 is for flash access
 - CN1501 ?
-- CN1 is for JTAG, it follows the JTAG/COP pinout:
-
-![Motorola/Freescale/NXP JTAG/COP pinout diagram](./jtag-cop.jpg)
+- CN1 is for JTAG, it follows the JTAG/COP pinout.
 
 
 ## Firmware
@@ -172,6 +165,8 @@ The test menu can be entered by pressing `t` in the main menu.
 It offers a shell-like interface, rather than the single-letter commands in the
 main menu.
 
+<details><summary>help output</summary>
+
 ```
 V<adr>/I/R/G/B/S/U/D/e/f/t/H/?>
 
@@ -219,6 +214,8 @@ lspci                                             list PCI devices
 
 Mon>
 ```
+
+</details>
 
 
 #### `fs_list`
