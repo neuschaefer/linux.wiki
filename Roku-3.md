@@ -1,4 +1,4 @@
-I recently (20256-01-24) picked up a [Sky]-branded [Roku 3] set-top box.
+I recently (2026-01-24) picked up a [Sky]-branded [Roku 3] set-top box.
 
 <img alt="picture of the black Roku 3 device with 'sky' written on it, power supply attached" src="Roku-3/device.jpg" width="45%"/>
 <img src="Roku-3/testpoints.jpg" alt="picture of testpoints with labels" width="45%"/>
@@ -20,7 +20,7 @@ array of test points, all of which are labelled.
 I probed around and found an interesting signal on TP13.
 
 The signal had 1.8V of amplitude, a regular and pretty square-like waveform,
-and a bit rate of about 6 per 50 µs, which come out to 120000 baud, close
+and a bit rate of about 6 per 50 µs, which comes out to 120000 baud, close
 enough to the typical 115200.
 
 Additional photos: [rubber feet exposing the debug port](Roku-3/rubber.jpg),
@@ -173,7 +173,7 @@ Uncompressing Linux... done, booting the kernel.
 
 It starts with a "CAPRI Loader" and a "CAPRI Preuboot", which seems to
 initialize some PLL or something (potentially for the DRAM controller).
-Then, U-Boot is started, reporting 384 MiB of RAM (out of 512, one can expect -
+Then, U-Boot is started, reporting 384 MiB of RAM (out of the 512 one could expect -
 the board has two RAM chips of 2 Gbit each). Quite nonchalantly it announces:
 `Enabling VC4 JTAG` and `Booting VideoCore at 0xc0000200.`
 
@@ -183,9 +183,9 @@ this is a different SoC, the BCM11130.
 Finally U-Boot loads Linux. There's no explicit indication that one could
 interrupt the boot flow.
 
-After Linux is loaded, it keeps printing `6`, about 30 KiB of it, until I
+After Linux is loaded, it keeps printing `6`, about 30 KiB of it until I
 aborted the capture. The leading theory is that they patched the UART driver to
-always print `6` instead whatever character should actually be printed.
+always print `6` instead if whatever character should actually be printed.
 I guess they don't want curious eyes on their _digital content distribution system_.
 
 [VideoCore 4]: https://github.com/hermanhermitage/videocoreiv/wiki/Getting-started
