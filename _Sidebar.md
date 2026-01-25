@@ -1,14 +1,14 @@
 <!--[[Home]]-->
 
-Servers/BMCs:
-- Dell PowerEdge [T110](Dell-PowerEdge-T110), [T310](Dell-PowerEdge-T310), [R610](Dell-PowerEdge-R610)
-- Supermicro [X8DTT](Supermicro-X8DTT-family), [X9DRi-F](Supermicro-X9DRi—F), [X9SCI-LN4F](Supermicro-X9SCI-LN4F-(BMC-side)) [X9SCL+-F](Supermicro-X9SCL+–F)
-
 PowerPC:
 - [LANCOM NWAPP](LANCOM-NWAPP), [NWAPP2](LANCOM-NWAPP2)
 - [HP 408964-001](HP-408964—001-KVM-switch) KVM switch
 - [Extreme Networks WS-AP3825i](Extreme-Networks-WS—AP3825i)
 - [[Wii Linux]]
+
+Servers/BMCs:
+- Dell PowerEdge [T110](Dell-PowerEdge-T110), [T310](Dell-PowerEdge-T310), [R610](Dell-PowerEdge-R610)
+- Supermicro [X8DTT](Supermicro-X8DTT-family), [X9DRi-F](Supermicro-X9DRi—F), [X9SCI-LN4F](Supermicro-X9SCI-LN4F-(BMC-side)) [X9SCL+-F](Supermicro-X9SCL+–F)
 
 E-Book readers:
 - [Allwinner F1E200 based](Allwinner-F1E200-based-ebook-readers)
