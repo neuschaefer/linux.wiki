@@ -363,4 +363,6 @@ Unfortunately, any reads from AP #0 fail with _JTAG-DP STICKY ERROR_.
 ## Further research
 
 - Finding UART RX and possibly interrupting the boot flow
-- diving into ARM ADIv5 to better understand the problems
+- diving into [ARM ADIv5] to better understand the problems
+
+[ARM ADIv5]: https://documentation-service.arm.com/static/5f900b1af86e16515cdc0642
