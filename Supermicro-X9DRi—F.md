@@ -1,15 +1,21 @@
-The [Supermicro X9DRi-F](https://www.supermicro.com/products/archive/motherboard/x9dri-f) is a dual-socket server board featuring a [Winbond/Nuvoton WPCM450 BMC](https://github.com/neuschaefer/wpcm450/wiki/) and a 16 MiB flash for BMC firmware.
+<img alt="Board details around the BMC" src="x9dri-f.jpg" width="60%" align="right"/>
 
-The `BoardID` is 1576
+The [Supermicro X9DRi-F] is a dual-socket server board featuring a
+[Winbond/Nuvoton WPCM450 BMC] and a 16 MiB flash for BMC firmware.
 
-![Board details around the BMC](x9dri-f.jpg)
+The `BoardID` is 1576.
+
+[Supermicro X9DRi-F]: https://www.supermicro.com/products/archive/motherboard/x9dri-f
+[Winbond/Nuvoton WPCM450 BMC]: https://github.com/neuschaefer/wpcm450/wiki/
+
 
 ## Hardware details
 
-- The component group between BMC and board edge, which includes RM109 to R607,
-  contains important BMC signals (SPI and UART).
-  - R604, BMC side: Debug UART TX
-  - R605, edge side: Debug UART RX
+The component group between BMC and board edge, which includes RM109 to R607,
+contains important BMC signals (SPI and UART).
+
+- R604, BMC side: Debug UART TX
+- R605, edge side: Debug UART RX
 
 
 ## Boot log

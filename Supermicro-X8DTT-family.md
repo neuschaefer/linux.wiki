@@ -35,6 +35,8 @@ capacitor over the power supply in this case.
 
 ## UART (-H\* and -H\*+ variants)
 
+<img alt="picture of UART signal on oscilloscope" src="x8-scope.jpg" width="30%" align="right"/>
+
 After logging in through SSH, I could see `console=ttyS0,38400` in
 /proc/cmdline, meaning that the UART is run at 38400 baud, rather than the more
 common 115200 baud.
@@ -48,9 +50,6 @@ while date; do echo hello > /dev/ttyS0; done
 
 Probing around crashed or reset the BMC a few times, which made the search more
 difficult than it would otherwise have been. After a while, I found a signal:
-
-![picture of UART signal on oscilloscope](./x8-scope.jpg)
-
 
 The relevant area of the mainboard is in the component group marked "X" between
 the VGA port and the serial port.

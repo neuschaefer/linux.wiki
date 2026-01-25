@@ -2,7 +2,7 @@
 
 Servers/BMCs:
 - Dell PowerEdge [T110](Dell-PowerEdge-T110), [T310](Dell-PowerEdge-T310), [R610](Dell-PowerEdge-R610)
-- Supermicro [X8DTT](Supermicro-X8DTT-family), [X9DRi-F](Supermicro-X9DRi—F), [X9SCI-LN4F](Supermicro-X9SCI-LN4F-(BMC-side)) [X9SCL+]("Supermicro-X9SCL+\342\200\223F)
+- Supermicro [X8DTT](Supermicro-X8DTT-family), [X9DRi-F](Supermicro-X9DRi—F), [X9SCI-LN4F](Supermicro-X9SCI-LN4F-(BMC-side)) [X9SCL+-F](Supermicro-X9SCL+–F)
 
 PowerPC:
 - LANCOM [NWAPP](LANCOM-NWAPP), [NWAPP2](LANCOM-NWAPP2)
