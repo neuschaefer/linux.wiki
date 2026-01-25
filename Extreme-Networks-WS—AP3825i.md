@@ -1,10 +1,11 @@
+<img alt="picture of the inside" src="extreme-ws-ap3825i.jpg" width="30%" align="right"/>
+
 Identification sticker:
 - Model: WS-AP3825i
 - AP ID: WS-AP3825i-1
 - Contain FCC ID: QXO-AP3715I, QXO-AP3825E
 - Contain IC: 4138A-AP3715I, 4141B-AP3825E
 
-![picture of the inside](./extreme-ws-ap3825i.jpg)
 
 
 ## Chips:
