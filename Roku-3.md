@@ -8,6 +8,27 @@ I recently (2026-01-24) picked up a [Sky]-branded [Roku 3] set-top box.
 [Roku 3]: https://en.wikipedia.org/wiki/Roku
 
 
+## Features
+
+<img alt="photo of the Roku 3 PCB, top side" src="Roku-3/pcb.jpg" align="right" width="30%"/>
+
+Ports:
+
+- DC power, 6V/2A (barrel jack), "Reset" button
+- HDMI output, MicroSD, USB A
+- 10/100 Mbit Ethernet, 2.4/5 GHz WiFi
+- Status LED, Infrared receiver
+
+Chips:
+
+- U1: Broadcom BCM11130 SoC, VideoCore 4, ARM Cortex-_Asomething_
+- U2, U3: 2x [Samsung K4B2G16460-BCK0](https://www.alldatasheet.com/datasheet-pdf/pdf/1134883/SAMSUNG/K4B2G1646F.html), 16 bit, 2 Gbit DDR3 RAM
+- T1: [Mingtek HN16012CG](https://www.alldatasheet.com/datasheet-pdf/pdf/2201188/MINGTEK/HN16012CG.html), 10/100 Base-T Single Port Ethernet transformer
+- U24: [Broadcom BCM5241](https://docs.broadcom.com/doc/12358209) Ethernet PHY
+- U30: [TI TPS65270](https://www.ti.com/product/TPS65270), Converter with 4.5V to 16V Input Voltage, 2A/3A Output Current
+- U9(?): [Toshiba IC58NVG1S3ETA00](https://www.mouser.com/datasheet/2/408/TC58NVG2S3ETA00-771597.pdf), 4 Gbit (512M × 8 bit) CMOS NAND E²PROM
+- U28: [TI 2051B](https://www.ti.com/product/TPS2051B), current-limited power-distribution switch
+
 
 ## Debug port
 
