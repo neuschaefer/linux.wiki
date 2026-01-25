@@ -185,7 +185,7 @@ interrupt the boot flow.
 
 After Linux is loaded, it keeps printing `6`, about 30 KiB of it until I
 aborted the capture. The leading theory is that they patched the UART driver to
-always print `6` instead if whatever character should actually be printed.
+always print `6` instead of whatever character should actually be printed.
 I guess they don't want curious eyes on their _digital content distribution system_.
 
 [VideoCore 4]: https://github.com/hermanhermitage/videocoreiv/wiki/Getting-started
