@@ -374,16 +374,43 @@ AP # 0x2
 
 </details>
 
-Unfortunately, any reads from AP #0 fail with _JTAG-DP STICKY ERROR_.
-
+Unfortunately, any reads from the MEM-APs fail with _JTAG-DP STICKY ERROR_.
 
 [blogpost on starlabs.sg]: https://starlabs.sg/blog/2025/11-breaking-into-a-brother-mfc-j1010dw/
 [VPU JTAG interface]: https://github.com/hermanhermitage/videocoreiv/wiki/JTAG
+
+
+### Reading the ADIv5 spec
+
+After these misadventures and after asking for help in the _#glasgow_ channel,
+I decided to read the _ARM Debug Interface Specification_, or ADIv5. This
+cleared a few things up:
+
+- The first part of an ARM Debug Interface is a transport, called Debug Port
+  (DP), which can be a SW-DP (using SWD), a JTAG-DP (using JTAG) or a combined
+  SWJ-DP (offering both on the same pins, at the debug adapter's choice).
+- After that, there's one or more Access Ports (AP), as listed in the previous
+  section.
+  - a Memory Access Port (MEM-AP) provides access to a memory bus, which may
+    contain MMIO or actual memory. Special MMIO blocks are called _components_
+  - a JTAG Access Port (JTAG-AP) provides access to nested JTAG scan chains
+    (between 1 and 8 scan chains are possible)
+- The debug logic for a Cortex-A processor is the same as might be accessed
+  from software running within the chip; it's a bank of MMIO registers
+  following the ARM CoreSight spec.
+- A _ROM Table_ is a 4 KiB block of read-only memory accessible via MEM-AP that
+  provides information about the debug facilities of a chip.
+- A MEM-AP includes a _Debug Base Address_ register, which contains the address
+  of the first component on the memory bus it provides access to. Whether that
+  is a ROM Table or something else, can be determined by reading the _Component
+  Identification Registers_ (CIDR) at offset 0xff0 - 0xfff.
 
 
 ## Further research
 
 - Finding UART RX and possibly interrupting the boot flow
 - diving into [ARM ADIv5] to better understand the problems
+- Userspace exploits ([Root My Roku])
 
 [ARM ADIv5]: https://documentation-service.arm.com/static/5f900b1af86e16515cdc0642
+[Root My Roku]: https://github.com/llamasoft/RootMyRoku
