@@ -406,6 +406,47 @@ cleared a few things up:
   Identification Registers_ (CIDR) at offset 0xff0 - 0xfff.
 
 
+## Roku SDK
+
+Enabling [developer mode] intentionally provides access to a range of
+interesting interfaces:
+
+- Installing custom applications written in BrightScript (Roku's custom
+  programming language that feels a bit like VisualBasic
+- [various telnet consoles], namely general debug console (port 8080),
+  BrightScript debugger (8085), screensaver console (8087)
+  - Note that these ports accept only one connection at a time
+
+Other tidbits:
+
+- External filesystems on USB will be mounted, but the list of filesystem types
+  is somewhat restricted. FAT works, EXT2/3 as well. EXT4 doesn't.
+- Variables have to be created in the application, it seems. But after that,
+  they can be used from within the BrightScript debugger, e.g.:
+  - `p fs.GetVolumeList()`
+  - `p fs.GetDirectoryListing("ext1:/")`
+
+
+[developer mode]: https://developer.roku.com/de-de/docs/developer-program/getting-started/developer-setup.md
+[various telnet consoles]: https://developer.roku.com/de-de/docs/developer-program/debugging/debugging-channels.md
+
+
+## Open Source Software
+
+The on-device license information viewer mentions (L)GPL software and points at
+<https://www.roku.com/separatelylicensedcode>, which in turn points to
+<https://roku.app.box.com/v/RokuOpenSourceSoftware>, which fails because
+_"This shared file or folder link has been removed or is unavailable to you."_
+Off to a great start! Archive.org [has an old copy] of this directory, but it's
+so overloaded by the Internet's recent explosion of toxic background radiation
+(a.k.a. _slop scrapers_) that it falls over at the lightest touch. But even
+when it loads, it only has the top-level directory listing, none of the
+interesting files.
+
+[has an old copy]: https://web.archive.org/web/20220417021724/https://m.box.com/shared_item/https%3A%2F%2Froku.app.box.com%2Fv%2FRokuOpenSourceSoftware
+
+
+
 ## Further research
 
 - Finding UART RX and possibly interrupting the boot flow
