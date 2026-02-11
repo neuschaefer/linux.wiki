@@ -198,8 +198,8 @@ Then, U-Boot is started, reporting 384 MiB of RAM (out of the 512 one could expe
 the board has two RAM chips of 2 Gbit each). Quite nonchalantly it announces:
 `Enabling VC4 JTAG` and `Booting VideoCore at 0xc0000200.`
 
-The Broadcom [VideoCore 4] is also the SoC family used in Raspberry Pis, but
-this is a different SoC, the BCM11130.
+The Broadcom [VideoCore 4] is the GPU subsystem that is also used in Raspberry
+Pis, but this is a different SoC, the BCM11130.
 
 Finally U-Boot loads Linux. There's no explicit indication that one could
 interrupt the boot flow.
@@ -435,23 +435,250 @@ Other tidbits:
 
 The on-device license information viewer mentions (L)GPL software and points at
 <https://www.roku.com/separatelylicensedcode>, which in turn points to
-<https://roku.app.box.com/v/RokuOpenSourceSoftware>, which fails because
-_"This shared file or folder link has been removed or is unavailable to you."_
-Off to a great start! Archive.org [has an old copy] of this directory, but it's
-so overloaded by the Internet's recent explosion of toxic background radiation
-(a.k.a. _slop scrapers_) that it falls over at the lightest touch. But even
-when it loads, it only has the top-level directory listing, none of the
-interesting files.
+<https://roku.app.box.com/v/RokuOpenSourceSoftware>, which is broken.
+It should really point to <https://www.roku.com/ossfiles>, where we're greeted
+with a single-page file browser. Clicking the download button for some files
+might show a Cloudflare "you are blocked" page, but `wget` works just fine on
+the same files.
 
-[has an old copy]: https://web.archive.org/web/20220417021724/https://m.box.com/shared_item/https%3A%2F%2Froku.app.box.com%2Fv%2FRokuOpenSourceSoftware
+The relevant directory is [OSS/v9.4.0/OSS-Roku2_3/sources].
+Both U-Boot ([u-boot-2011.06.tar.bz2]) and Linux ([linux-3.0.82-grsec.tar.bz2])
+are included, and sqashfs has been patched to enable brotli compression.
 
+[OSS/v9.4.0/OSS-Roku2_3/sources]: https://www.roku.com/ossfiles/v9.4.0/OSS-Roku2_3/sources
+[linux-3.0.82-grsec.tar.bz2]: https://www.roku.com/ossfiles/v9.4.0/OSS-Roku2_3/sources/linux-3.0.82-grsec
+[u-boot-2011.06.tar.bz2]: https://www.roku.com/ossfiles/v9.4.0/OSS-Roku2_3/sources/u-boot-2011.06
+
+
+### UART driver
+
+Here, we also find an answer to the mystery of Linux always printing `6`:
+
+```diff
+--- a/drivers/tty/serial/8250.c
++++ b/drivers/tty/serial/8250.c
+@@ -2007,8 +2122,8 @@ static void serial8250_put_poll_char(struct uart_port *port,
+         *      Send the character out.
+         *      If a LF, also do CR...
+         */
+-       serial_out(up, UART_TX, c);
+-       if (c == 10) {
++       serial_out(up, UART_TX, uart_noinput ? '6' : c);
++       if (!uart_noinput && c == 10) {
+                wait_for_xmitr(up, BOTH_EMPTY);
+                serial_out(up, UART_TX, 13);
+        }
+```
+
+They just patched it.
+
+`uart_noinput` is declared as a global variable in 8250.c and set to true when
+a baud rate is specified as zero:
+
+```c
+static int uart_noinput = 0;
+
+...
+
+static int __init serial8250_console_setup(struct console *co, char *options)
+{
+	...
+
+	if (options)
+		uart_parse_options(options, &baud, &parity, &bits, &flow);
+
+	if (baud == 0) {
+		printk("baud == 0: no input allowed\n");
+		uart_noinput = 1;
+		baud = 115200;
+	}
+
+	return uart_set_options(port, co, baud, parity, bits, flow);
+}
+```
+
+
+### VideoCore JTAG
+
+The relevant code is in [arch/arm/cpu/armv7/capri/cmd_ipcbootvc.c]:
+
+```c
+/*******************************************************************/
+/* bootvc - boot vc image from image in memory */
+/*******************************************************************/
+...
+
+int capri_start_vc(ulong entry)
+{
+  int rc = 0;
+  CHAL_IPC_BOOTMODE bootmode;
+  CHAL_IPC_HANDLE ipcHandle;
+  uint32_t		regVal;
+
+  /* Enable VC4 JTAG */
+  printf("Enabling VC4 JTAG\n");
+  /* VC JTAG pinmux */
+  writel(0x00000103, 0x35004B58);
+  writel(0x00000103, 0x35004B5C);
+  writel(0x00000103, 0x35004B60);
+  writel(0x00000103, 0x35004B64);
+  writel(0x00000103, 0x35004B6C);
+
+  /* top_level_control - JTAG MUX select */
+  writel(0x08808000, 0x350040FC);
+
+  /* Enable Non-secure JTAG access to VC */
+  writel(0x00048000, 0x35000718);
+
+...
+
+#if defined( CONFIG_VC_JTAG_GPIOMUX )
+  {
+    gpiomux_rc_e    gpiomux_rc;
+
+    //Configure the Videocore JTAG pins (so we can use the debugger)
+
+    gpiomux_rc = gpiomux_requestGroup( CONFIG_VC_JTAG_GPIOMUX, CONFIG_VC_JTAG_GPIOMUX_ID, "vc-jtag" );
+    if ( gpiomux_rc != gpiomux_rc_SUCCESS )
+      {
+	printf( "Request to mux gpio pins for vc jtag failed: %d\n", gpiomux_rc );
+	return 1;
+      }
+    printf("Configuring VC JTAG mux\n");
+  }
+#endif
+...
+  /* Boot the videocore */
+...
+}
+```
+
+Interestingly, [arch/arm/boot/dts/bcm11130_roku_austin_hardware.dtsi] in the
+Linux tree makes some of the same settings:
+
+```dts
+        0x00000103   /* 0x35004b58 : SSP4_CLK-->VC_TCK: hys_en:0 pull_dn:0 pull_up:0 slew:0 input_dis:0 drv_sth:8mA */
+        0x00000103   /* 0x35004b5c : SSP4_FS-->VC_TMS: hys_en:0 pull_dn:0 pull_up:0 slew:0 input_dis:0 drv_sth:8mA */
+        0x00000103   /* 0x35004b60 : SSP4_RXD-->VC_TDI: hys_en:0 pull_dn:0 pull_up:0 slew:0 input_dis:0 drv_sth:8mA */
+        0x00000103   /* 0x35004b64 : SSP4_TXD-->VC_TDO: hys_en:0 pull_dn:0 pull_up:0 slew:0 input_dis:0 drv_sth:8mA */
+        0x00000340   /* 0x35004b68 : SSP5_CLK-->GPIO_114: hys_en:0 pull_dn:1 pull_up:0 slew:0 input_dis:0 drv_sth:2mA */
+        0x00000103   /* 0x35004b6c : SSP5_FS-->VC_TRSTB: hys_en:0 pull_dn:0 pull_up:0 slew:0 input_dis:0 drv_sth:8mA */
+```
+
+
+### JTAG MUX settings
+
+A full memory map is in [arch/arm/mach-capri/include/mach/rdb/brcm_rdb_sysmap.h].
+[brcm_rdb_chipreg.h] lists the registers of the "chipreg" area at 0x35004000,
+and specifically the "top-level control" register that contains some JTAG MUX
+settings:
+
+```c
+#define CHIPREG_TOP_LEVEL_CONTROL_OFFSET                                  0x000000FC
+#define CHIPREG_TOP_LEVEL_CONTROL_TYPE                                    UInt32
+#define CHIPREG_TOP_LEVEL_CONTROL_RESERVED_MASK                           0xE00101FF
+#define    CHIPREG_TOP_LEVEL_CONTROL_JTAG_MUX_SEL_CONTROL_DAP_SHIFT       28
+#define    CHIPREG_TOP_LEVEL_CONTROL_JTAG_MUX_SEL_CONTROL_DAP_MASK        0x10000000
+#define    CHIPREG_TOP_LEVEL_CONTROL_JTAG_MUX_SEL_CONTROL_VC_SHIFT        26
+#define    CHIPREG_TOP_LEVEL_CONTROL_JTAG_MUX_SEL_CONTROL_VC_MASK         0x0C000000
+#define    CHIPREG_TOP_LEVEL_CONTROL_JTAG_MUX_SEL_CONTROL_MODEM_SHIFT     24
+#define    CHIPREG_TOP_LEVEL_CONTROL_JTAG_MUX_SEL_CONTROL_MODEM_MASK      0x03000000
+#define    CHIPREG_TOP_LEVEL_CONTROL_PLLD_CTRL_UPPER27_21_SHIFT           17
+#define    CHIPREG_TOP_LEVEL_CONTROL_PLLD_CTRL_UPPER27_21_MASK            0x00FE0000
+#define    CHIPREG_TOP_LEVEL_CONTROL_PLLC_CTRL_UPPER27_21_SHIFT           9
+#define    CHIPREG_TOP_LEVEL_CONTROL_PLLC_CTRL_UPPER27_21_MASK            0x0000FE00
+```
+
+The value of 0x08808000, which is written in U-Boot, mostly consists of PLL
+settings, but far as the JTAG logic is concerned, we get:
+
+- MODEM = 0
+- VC = 2
+- DAP = 0
+
+
+### JTAG access settings
+
+The next register is 0x35000718, described in [brcm_rdb_konatzcfg.h]:
+
+```c
+#define KONATZCFG_KONA_HUB_SECDEBUG_OFFSET                                0x00000718
+#define KONATZCFG_KONA_HUB_SECDEBUG_TYPE                                  UInt32
+#define KONATZCFG_KONA_HUB_SECDEBUG_RESERVED_MASK                         0xFF000000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_RESERVE_SECDBG_23_SHIFT            23
+#define    KONATZCFG_KONA_HUB_SECDEBUG_RESERVE_SECDBG_23_MASK             0x00800000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_RESERVE_SECDBG_22_SHIFT            22
+#define    KONATZCFG_KONA_HUB_SECDEBUG_RESERVE_SECDBG_22_MASK             0x00400000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_RESERVE_SECDBG_21_SHIFT            21
+#define    KONATZCFG_KONA_HUB_SECDEBUG_RESERVE_SECDBG_21_MASK             0x00200000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_SPI_SLV_SEC_EN_SHIFT               20
+#define    KONATZCFG_KONA_HUB_SECDEBUG_SPI_SLV_SEC_EN_MASK                0x00100000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_VC_VPU_DEC_EN_SHIFT                19
+#define    KONATZCFG_KONA_HUB_SECDEBUG_VC_VPU_DEC_EN_MASK                 0x00080000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_VC_JTAG_NONSEC_EN_SHIFT            18
+#define    KONATZCFG_KONA_HUB_SECDEBUG_VC_JTAG_NONSEC_EN_MASK             0x00040000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_ESW_JTAG_EN_SHIFT                  17
+#define    KONATZCFG_KONA_HUB_SECDEBUG_ESW_JTAG_EN_MASK                   0x00020000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_DSP_JTAG_EN_SHIFT                  16
+#define    KONATZCFG_KONA_HUB_SECDEBUG_DSP_JTAG_EN_MASK                   0x00010000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_CCU_DBG_REG_ACC_EN_SHIFT           15
+#define    KONATZCFG_KONA_HUB_SECDEBUG_CCU_DBG_REG_ACC_EN_MASK            0x00008000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_SCANOUTEN_SHIFT                    14
+#define    KONATZCFG_KONA_HUB_SECDEBUG_SCANOUTEN_MASK                     0x00004000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_MSTMEN_SHIFT                       13
+#define    KONATZCFG_KONA_HUB_SECDEBUG_MSTMEN_MASK                        0x00002000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_MSPNIDEN_SHIFT                     12
+#define    KONATZCFG_KONA_HUB_SECDEBUG_MSPNIDEN_MASK                      0x00001000
+#define    KONATZCFG_KONA_HUB_SECDEBUG_MSPIDEN_SHIFT                      11
+#define    KONATZCFG_KONA_HUB_SECDEBUG_MSPIDEN_MASK                       0x00000800
+#define    KONATZCFG_KONA_HUB_SECDEBUG_MNIDEN_SHIFT                       10
+#define    KONATZCFG_KONA_HUB_SECDEBUG_MNIDEN_MASK                        0x00000400
+#define    KONATZCFG_KONA_HUB_SECDEBUG_MDBGEN_SHIFT                       9
+#define    KONATZCFG_KONA_HUB_SECDEBUG_MDBGEN_MASK                        0x00000200
+#define    KONATZCFG_KONA_HUB_SECDEBUG_STMEN_SHIFT                        8
+#define    KONATZCFG_KONA_HUB_SECDEBUG_STMEN_MASK                         0x00000100
+#define    KONATZCFG_KONA_HUB_SECDEBUG_VC_JTAG_SEC_EN_SHIFT               7
+#define    KONATZCFG_KONA_HUB_SECDEBUG_VC_JTAG_SEC_EN_MASK                0x00000080
+#define    KONATZCFG_KONA_HUB_SECDEBUG_M3DAPEN_SHIFT                      6
+#define    KONATZCFG_KONA_HUB_SECDEBUG_M3DAPEN_MASK                       0x00000040
+#define    KONATZCFG_KONA_HUB_SECDEBUG_M3NIEN_SHIFT                       5
+#define    KONATZCFG_KONA_HUB_SECDEBUG_M3NIEN_MASK                        0x00000020
+#define    KONATZCFG_KONA_HUB_SECDEBUG_SPNIDEN_SHIFT                      4
+#define    KONATZCFG_KONA_HUB_SECDEBUG_SPNIDEN_MASK                       0x00000010
+#define    KONATZCFG_KONA_HUB_SECDEBUG_SPIDEN_SHIFT                       3
+#define    KONATZCFG_KONA_HUB_SECDEBUG_SPIDEN_MASK                        0x00000008
+#define    KONATZCFG_KONA_HUB_SECDEBUG_NIDEN_SHIFT                        2
+#define    KONATZCFG_KONA_HUB_SECDEBUG_NIDEN_MASK                         0x00000004
+#define    KONATZCFG_KONA_HUB_SECDEBUG_A9DBGEN_SHIFT                      1
+#define    KONATZCFG_KONA_HUB_SECDEBUG_A9DBGEN_MASK                       0x00000002
+#define    KONATZCFG_KONA_HUB_SECDEBUG_DAPAXISECEN_SHIFT                  0
+#define    KONATZCFG_KONA_HUB_SECDEBUG_DAPAXISECEN_MASK                   0x00000001
+```
+
+(konatz sounds like a real non-english word to my ears, but I think it rather
+means "Kona TrustZone".)
+
+A value of 0x00048000 sets `CCU_DBG_REG_ACC_EN` and `VC_JTAG_NONSEC_EN` to 1
+and the rest to 0. The first probably corresponds to a parts of the SoC's
+address space, namely the clock control unit at 0x3a055000, documented in
+[brcm_rdb_bmdm_clk_mgr_reg.h].
+
+[arch/arm/cpu/armv7/capri/cmd_ipcbootvc.c]: https://github.com/neuschaefer/u-boot/blob/vendor/roku-2011.06/arch/arm/cpu/armv7/capri/cmd_ipcbootvc.c
+[arch/arm/boot/dts/bcm11130_roku_austin_hardware.dtsi]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/boot/dts/bcm11130_roku_austin_hardware.dtsi#L219
+[arch/arm/mach-capri/include/mach/rdb/brcm_rdb_sysmap.h]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/mach-capri/include/mach/rdb/brcm_rdb_chipreg.h
+[brcm_rdb_chipreg.h]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/mach-capri/include/mach/rdb/brcm_rdb_chipreg.h
+[brcm_rdb_konatzcfg.h]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/mach-capri/include/mach/rdb/brcm_rdb_konatzcfg.h
+[brcm_rdb_bmdm_clk_mgr_reg.h]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/mach-capri/include/mach/rdb/brcm_rdb_bmdm_clk_mgr_reg.h
 
 
 ## Further research
 
 - Finding UART RX and possibly interrupting the boot flow
-- diving into [ARM ADIv5] to better understand the problems
-- Userspace exploits ([Root My Roku])
+- Poking at known addresses in the memory map, via JTAG
 
-[ARM ADIv5]: https://documentation-service.arm.com/static/5f900b1af86e16515cdc0642
-[Root My Roku]: https://github.com/llamasoft/RootMyRoku
+
+## References
+
+- [Broadcom Kona](https://wiki.postmarketos.org/wiki/Broadcom_Kona) on the postmarketOS wiki
+- [Root My Roku](https://github.com/llamasoft/RootMyRoku) userspace exploit
+- [ARM ADIv5](https://documentation-service.arm.com/static/5f900b1af86e16515cdc0642)
