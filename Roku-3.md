@@ -665,16 +665,20 @@ address space, namely the clock control unit at 0x3a055000, documented in
 
 [arch/arm/cpu/armv7/capri/cmd_ipcbootvc.c]: https://github.com/neuschaefer/u-boot/blob/vendor/roku-2011.06/arch/arm/cpu/armv7/capri/cmd_ipcbootvc.c
 [arch/arm/boot/dts/bcm11130_roku_austin_hardware.dtsi]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/boot/dts/bcm11130_roku_austin_hardware.dtsi#L219
-[arch/arm/mach-capri/include/mach/rdb/brcm_rdb_sysmap.h]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/mach-capri/include/mach/rdb/brcm_rdb_chipreg.h
+[arch/arm/mach-capri/include/mach/rdb/brcm_rdb_sysmap.h]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/mach-capri/include/mach/rdb/brcm_rdb_sysmap.h
 [brcm_rdb_chipreg.h]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/mach-capri/include/mach/rdb/brcm_rdb_chipreg.h
 [brcm_rdb_konatzcfg.h]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/mach-capri/include/mach/rdb/brcm_rdb_konatzcfg.h
 [brcm_rdb_bmdm_clk_mgr_reg.h]: https://github.com/neuschaefer/linux/blob/vendor/roku-3.0.82-grsec/arch/arm/mach-capri/include/mach/rdb/brcm_rdb_bmdm_clk_mgr_reg.h
+
+Entering addresses from the known memory map (in the 0x34000000-0x3ff00000
+range) into my Glasgow/OpenOCD JTAG setup unfortunately didn't result in
+successful reads.
 
 
 ## Further research
 
 - Finding UART RX and possibly interrupting the boot flow
-- Poking at known addresses in the memory map, via JTAG
+- Reading/writing the NAND flash outside of the device
 
 
 ## References

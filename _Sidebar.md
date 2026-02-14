@@ -16,9 +16,11 @@ E-Book readers:
 - [[Tolino Shine]] ([SD boot](Booting-a-Tolino-Shine-from-SD)), [Shine2HD](Tolino-Shine2HD)
 - [Netronix EC](Netronix-MSP430-embedded-controller), [[eKTF2132 touchscreen]]
 
-Cameras/DVRs (HiSilicon):
+Cameras/DVRs:
 - [AHB780XTB DVR](AHB780XTB-Digital-Video-Recorder) (Hi3520D)
 - [Hi3518-based](Hi3518-IPCams)
+
+Networking equipment:
 - [[QIVICON Home Base 2]]
 
 TVs and set-top boxes:
