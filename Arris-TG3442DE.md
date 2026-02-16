@@ -1,4 +1,4 @@
-The Vodafone TG3442DE (Hardware version MP3) is Vodaphone's version of the
+The Vodafone TG3442DE (Hardware version MP3) is Vodafone's version of the
 Arris Touchstone TG3442 DOCSIS 3.1 gateway.
 
 
@@ -29,7 +29,7 @@ Arris Touchstone TG3442 DOCSIS 3.1 gateway.
 ## References
 
 - [Touchstone TG3442 product brief](https://www.gditechnology.com/portfolio/modems/arris-tg3442/tg3442-product-specifications.pdf)
-- [Wi-Cat](https://wikidevi.wi-cat.ru/Arris_TG3442)
+- [Wi-Cat wiki page](https://wikidevi.wi-cat.ru/Arris_TG3442)
 - [Lantiq WAV500 brief](https://web.archive.org/web/20221021233027if_/https://www.intel.la/content/dam/www/public/us/en/documents/product-briefs/xway-wi-fi-chipset-wav500-series-brief.pdf)
 - [TG3442DE teardown](https://github.com/nox-x/TG3442DE-Teardown)
   ["about adding a static route to my docsis modem"](https://blog.danman.eu/about-adding-a-static-route-to-my-docsis-modem/)
