@@ -5,10 +5,10 @@ The QIVICON Home Base 2 was sold by Telekom in Germany, and developed by Huawei.
 (_Photo from [digitalzimmer.de](https://www.digitalzimmer.de/artikel/news/qivicon-home-base-2-sonos/)_)
 
 
-## Internals
+## Hardware
 
-<img alt="bottom of PCB photo" src="QIVICON-Home-Base-2-bottom.jpg" width="30%" align="right"/>
-<img alt="top of PCB photo" src="QIVICON-Home-Base-2-top.jpg" width="30%" align="right"/>
+<img alt="bottom of PCB photo" src="QIVICON-Home-Base-2/bottom.jpg" width="30%" align="right"/>
+<img alt="top of PCB photo" src="QIVICON-Home-Base-2/top.jpg" width="30%" align="right"/>
 
 Chips:
 
@@ -26,7 +26,7 @@ Chips:
 
 ### Pinout
 
-<img alt="close-up of SoC, with pin numbers" src="QIVICON-Home-Base-2-soc.jpg" width="50%" align="right"/>
+<img alt="close-up of SoC, with pin numbers" src="QIVICON-Home-Base-2/soc.jpg" width="30%" align="right"/>
 
 The SD5650T V110 comes in a LQFP256 package.
 
@@ -36,11 +36,129 @@ The SD5650T V110 comes in a LQFP256 package.
 - Pin 177/178: USB?
 
 
+### Button
+
+<img alt="board-to-board connection to the button" src="QIVICON-Home-Base-2/button.jpg" width="30%" align="right"/>
+
+The front side of the plastic shell has one feature, namely a large button with
+a home symbol and a LED backlight. It is connected to the mainboard through a
+5-wire flat cable. Pin 1 is marked by the red wire.
+
+| pin  | function                | polarity                            |
+|------|-------------------------|-------------------------------------|
+|  1   | white LED               | active high                         |
+|  2   | ??? LED                 | active high
+|  3   | red LED                 | active high                         |
+|  4   | GND                     | --                                  |
+|  5   | button pressed          | active low                          |
+
+
+### Serial port
+
+<img alt="" src="QIVICON-Home-Base-2/uart.jpg" width="30%" align="right"/>
+
+The name of the Homematic module _HM-MOD-UART-AW-SH-2_ implies that it is
+connected to a UART, which could potentially be reused for something else
+(debugging). The pinout is fortunately documented [online]&nbsp;(although, very
+confusingly, the author of that document listed the pins in a random order):
+
+| pin  | function | comments                                           |
+|------|----------|----------------------------------------------------|
+|  1   | +UB      | supply voltage (3.3V - 5V, I guess)                |
+|  2   | GND      |                                                    |
+|  3   | C2D      | for programming the module                         |
+|  4   | C2CK     |                                                    |
+|  5   | TX       | (the module's TX)                                  |
+|  6   | RX       |                                                    |
+
+In other words, pin 6 is connected to the SoC's TX line.
+Note: Annoyingly this row of pins has a 2 mm pitch rather than the usual 2.54 mm.
+
+[online]: https://media.elv.com/file/142141_hm_rpi_pcb.pdf
+
+<img alt="" src="QIVICON-Home-Base-2/signal.jpg" width="30%" align="right"/>
+
+Boot log:
+
+```
+-------------------
+- VER5610 bootrom -
+-------------------
+-
+>> hit <ctrl+c> to stop autoboot:0
+-
+----------------------------------
+- Flash type .......... [  NAND  ]
+- Boot mode ........... [ NONSEC ]
+- Read page0 .......... [   OK   ]
+- DDR ................. [   OK   ]
+- bootloader .......... [   OK   ]
+----------------------------------
+-
+>> startup bootloader...
+
+DRAM       : 512MB       SYS        : 0xc0c00000
+STACK DATA : 0xc0020000  STACK SVC  : 0xc0030000
+STACK FIQ  : 0xc0040000  STACK ABT  : 0xc0050000
+STACK UND  : 0xc0060000  STACK IRQ  : 0xc0070000
+Memory     : total 511.5MB
+Memory     : start 0xc2000000 available 64MB
+Memory     : code 177KB bss 95KB highmem 416MB 0xc6000000
+
+############
+copy 3010080 bytes successful!
+Uncompressing Linux... done, booting the kernel.
+```
+
+<details><summary>Bootrom interaction</summary>
+
+```
+>> hit <ctrl+c> to stop autoboot: 1
+bootrom > help
+
+cmd     - usage          - help
+------------------------------------------------------------
+boot    - boot           - read info from flash and boot
+go      - go <addr>      - jump to application at 'addr'
+help    - help           - print description of all commands
+loady   - loady <addr>   - load file from the serial line
+md      - md <addr>      - memory display
+mw      - mw <addr>      - memory write
+reset   - reset          - system reboot
+run     - run <addr>     - execute application at 'addr'
+
+bootrom > md 0x10100000
+10100000: 00550224 00000000 00000000 00000006    $.U.............
+10100010: 00000001 000009fe 00000000 00100800    ................
+10100020: 00000000 00000000 00000000 00100800    ................
+10100030: 00000000 00000000 18000000 18000000    ................
+
+bootrom > md 0x10100800
+10100800: 56102110 00000000 00000000 00000000    .!.V............
+10100810: 00000000 00000000 00000000 00000000    ................
+10100820: 00000000 00000000 00000000 00000000    ................
+10100830: 00000000 00000000 00000000 00000000    ................
+```
+
+</details>
+
+After Linux boots, the port is used to talk to the Homematic module so we don't
+get any more debug output at that point.
+
+
+
+## Software
+
+### Boot sequence
+
+The button blinks white for a minute or so, then it turns off, of shows another
+pattern to indicate different conditions.
+
+
 ## Future research
 
 - Reading the NAND flash
-- Patching the bootloader to use the UART that is currently connected to the Homematic module
-- How is the Ethernet port connected?
+- Porting modern Linux
 
 
 ## References

@@ -32,4 +32,5 @@ Arris Touchstone TG3442 DOCSIS 3.1 gateway.
 - [Wi-Cat wiki page](https://wikidevi.wi-cat.ru/Arris_TG3442)
 - [Lantiq WAV500 brief](https://web.archive.org/web/20221021233027if_/https://www.intel.la/content/dam/www/public/us/en/documents/product-briefs/xway-wi-fi-chipset-wav500-series-brief.pdf)
 - [TG3442DE teardown](https://github.com/nox-x/TG3442DE-Teardown)
-  ["about adding a static route to my docsis modem"](https://blog.danman.eu/about-adding-a-static-route-to-my-docsis-modem/)
+- ["about adding a static route to my docsis modem"](https://blog.danman.eu/about-adding-a-static-route-to-my-docsis-modem/)
+- [git-imported kernel tree](https://github.com/neuschaefer/linux/commits/vendor/tg3442-intel-3.12.14/)
