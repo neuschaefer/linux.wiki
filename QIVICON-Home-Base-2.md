@@ -40,6 +40,7 @@ The SD5650T V110 comes in a LQFP256 package.
 
 - Reading the NAND flash
 - Patching the bootloader to use the UART that is currently connected to the Homematic module
+- How is the Ethernet port connected?
 
 
 ## References

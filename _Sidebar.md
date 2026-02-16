@@ -21,7 +21,8 @@ Cameras/DVRs:
 - [Hi3518-based](Hi3518-IPCams)
 
 Networking equipment:
-- [[QIVICON Home Base 2]]
+- [[QIVICON Home Base 2]]&nbsp;([[SD5650T-V110]])
+- [[Arris TG3442DE]]
 
 TVs and set-top boxes:
 - [[Roku 3]]
