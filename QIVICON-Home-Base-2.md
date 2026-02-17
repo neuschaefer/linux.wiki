@@ -52,6 +52,10 @@ a home symbol and a LED backlight. It is connected to the mainboard through a
 |  4   | GND                     | --                                  |
 |  5   | button pressed          | active low                          |
 
+When power is supplied to the board, the button blinks white for a minute or
+so, then it turns off, of shows another pattern to indicate different
+conditions.
+
 
 ### Serial port
 
@@ -142,17 +146,26 @@ bootrom > md 0x10100800
 
 </details>
 
+Hitting Ctrl-C a little later spawns another bootloader shell:
+
+```
+>> startup bootloader...
+
+DRAM       : 512MB       SYS        : 0xc0c00000 
+STACK DATA : 0xc0020000  STACK SVC  : 0xc0030000 
+STACK FIQ  : 0xc0040000  STACK ABT  : 0xc0050000 
+STACK UND  : 0xc0060000  STACK IRQ  : 0xc0070000 
+Memory     : total 511.5MB
+Memory     : start 0xc2000000 available 64MB
+Memory     : code 177KB bss 95KB highmem 416MB 0xc6000000
+
+hi # 
+```
+
+Without any interruption, the second bootloader loads and starts Linux.
+
 After Linux boots, the port is used to talk to the Homematic module so we don't
 get any more debug output at that point.
-
-
-
-## Software
-
-### Boot sequence
-
-The button blinks white for a minute or so, then it turns off, of shows another
-pattern to indicate different conditions.
 
 
 ## Future research
@@ -166,3 +179,4 @@ pattern to indicate different conditions.
 - [Linux tree obtained by GPL request](https://github.com/neuschaefer/linux/tree/vendor/telekom-homebase2)
 - [Teardown of a different SD5650 device](https://www.edntaiwan.com/teardown-router/)
 - [wikidevi page for huawei/hisilicon](https://wikidevi.wi-cat.ru/HiSilicon)
+- [SD5650T V110 page](SD5650T-V110.md)
