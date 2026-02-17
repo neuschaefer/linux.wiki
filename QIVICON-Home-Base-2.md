@@ -179,4 +179,4 @@ get any more debug output at that point.
 - [Linux tree obtained by GPL request](https://github.com/neuschaefer/linux/tree/vendor/telekom-homebase2)
 - [Teardown of a different SD5650 device](https://www.edntaiwan.com/teardown-router/)
 - [wikidevi page for huawei/hisilicon](https://wikidevi.wi-cat.ru/HiSilicon)
-- [SD5650T V110 page](SD5650T-V110.md)
+- [SD5650T V110 page](SD5650T-V110)
