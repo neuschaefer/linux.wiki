@@ -180,3 +180,4 @@ get any more debug output at that point.
 - [Teardown of a different SD5650 device](https://www.edntaiwan.com/teardown-router/)
 - [wikidevi page for huawei/hisilicon](https://wikidevi.wi-cat.ru/HiSilicon)
 - [SD5650T V110 page](SD5650T-V110)
+- [SD56xx tools](https://codeberg.org/neuschaefer/sd56xx/)
