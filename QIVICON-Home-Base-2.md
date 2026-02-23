@@ -395,10 +395,17 @@ L2TP ethernet pseudowire support (L2TPv3)
 
 </details>
 
-It seems the rootfs doesn't have a `/bin/sh`. USB mass storage and EXT3 drivers
-are included but apparently not compiled in, so `root=/dev/sda1` doesn't work.
-EXT3 partitions on USB sticks are automatically mounted. On a typical boot, it
-looks somewhat like this (the parameters are device, mountpoint, flags):
+Setting `init=/bin/sh` on the kernel command line doesn't work, but a look at
+the filesystem shows that's present. The issue might be that the driver for
+UART 1 is in a separate module, which isn't loaded until userspace had a chance to.
+The [hi_serial] driver lists both ports, but registers only one.
+
+[hi_serial]: https://github.com/neuschaefer/linux/blob/vendor/telekom-homebase2/arch/arm/mach-hsan/hi_serial.c
+
+USB mass storage and EXT3 drivers are included but apparently not compiled in,
+so `root=/dev/sda1` doesn't work.  EXT3 partitions on USB sticks are
+automatically mounted. On a typical boot, it looks somewhat like this (the
+parameters are device, mountpoint, flags):
 
 ```
 do_mount("devtmpfs", "/", 00008000) = 0
@@ -2274,11 +2281,39 @@ A quick look at `/sbin/init` shows a few things:
 - GCC: (crosstool-NG 1.13.2 - hsan-5610) 4.4.6
 
 
+How to get a somewhat usable system:
+
+```
+mount -t jffs2 /dev/mtdblock18 /opt  # disable HomeMatic stuff
+mv /opt/hm /opt/hm.nope
+mount -t tmpfs tmp /etc/hm/          # and its backup
+sh /etc/profile & sleep 30           # initialize everything (esp. ethernet)
+kill -9 -1                           # then stop all the weird services
+```
+
+Once Ethernet is up, you can kill all those services with `kill -9 -1`.
+Networking is set up in such a way that the traffic goes through `nas1`.
+
+You may then pivot to a system installed on USB (Debian jessie for armel, and
+maybe newer releases, should work):
+
+```
+mount /dev/sda1 /mnt; cd /mnt
+LD_LIBRARY_PATH=$PWD/lib/arm-linux-gnueabi lib/ld-linux.so.3 sbin/pivot_root . old
+exec /bin/bash
+mount -a  # or:
+mount -t proc proc proc
+mount -t sysfs sys sys
+mount -t devtmpfs dev dev
+vi /etc/inittab  # set up a shell on ttyAMA1
+exec init   # sysvcore instead of systemd recommended, for ease of debugging
+```
+
 
 
 ## Future research
 
-- Porting modern Linux
+- Porting modern Linux to escape the horrors of the vendor kernel
 
 
 ## References
