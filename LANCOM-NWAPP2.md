@@ -10,6 +10,14 @@ This is the redesigned version of the [NWAPP](./LANCOM-NWAPP).
 - 1x mPCIe slot (for WLAN), +1 unpopulated slot
 
 
+Hint for attaching the console cable: The mini-DIN end of a LANCOM console
+cable is roughly a cylinder, 2cm long and 1cm in diameter, whose cross-section
+is shaped like a half-square, half-circle. The square side should face up while
+plugging the cable in. On the enclosure used for the NWAPP2 and many other
+models of LANCOM hardware, the up side is slightly concave and has two LEDs;
+the down side has four feet.
+
+
 ### Chips
 
 Top side:

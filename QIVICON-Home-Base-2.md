@@ -2287,7 +2287,7 @@ How to get a somewhat usable system:
 mount -t jffs2 /dev/mtdblock18 /opt  # disable HomeMatic stuff
 mv /opt/hm /opt/hm.nope
 mount -t tmpfs tmp /etc/hm/          # and its backup
-sh /etc/profile & sleep 30           # initialize everything (esp. ethernet)
+sh /etc/profile & sleep 20           # initialize everything (esp. ethernet)
 kill -9 -1                           # then stop all the weird services
 ```
 
@@ -2305,9 +2305,51 @@ mount -a  # or:
 mount -t proc proc proc
 mount -t sysfs sys sys
 mount -t devtmpfs dev dev
-vi /etc/inittab  # set up a shell on ttyAMA1
+#vi /etc/inittab  # set up a shell on ttyAMA1
 exec init   # sysvcore instead of systemd recommended, for ease of debugging
 ```
+
+The `devpts` pseudo-filesystem is not enabled in the kernel, just the older
+UNIX 98 pseudo-TTY interface.
+
+
+#### SDK: `hi_hlp`
+
+A mechanism in the HiSilicon SDK used on this device is the `/dev/hi_hlp`
+interface, which allows userspace programs to call kernel functions by name:
+
+```c
+/* note: struct/field names are mine, the layout is original */
+struct hlp_req {
+    u32 arg_size;
+    char func_name[128];
+    char arg[];
+};
+int fd = open("/dev/hi_hlp", O_RDWR);
+struct hlp_req r = { ... };
+ioctl(fd, 0, &r);
+```
+
+The `arg` and `arg_size` fields are bi-directional: Before the call, userspace
+fills them, after the call, userspace can expect the kernel to have filled
+them (although for specific functions one or the other direction might be more
+significant).
+
+The API exposed through the `hi_hlp` mechanism, specifically function names and
+corresponding argument names and sizes, is described in interface definition
+files stored in `/home/cli` in the root filesystem. `/bin/hi_cli` serves as a
+command-line wrapper around `hi_hlp`.
+
+In the kernel, functions are registered with through `hi_hlp_regko`, and
+unregistered through `hi_hlp_unregko`:
+
+```c
+typedef int hlp_fn(void *args, unsigned long in_length, unsigned long out_length);
+int hi_help_regko(const char *name, hlp_fn *fn);
+int hi_help_unregko(const char *name);
+```
+
+Several kernel modules in `/lib/extra` expose functionality in this way.
 
 
 
