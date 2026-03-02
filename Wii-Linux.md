@@ -1,4 +1,13 @@
-This page tracks mainline support for the Wii.
+Linux runs on the Nintendo Wii, albeit not as well as NetBSD, because some
+features are missing. To get an interactive console with a good chance of
+working, I recommend using a [USB Gecko], which is an adapter that effectively
+adds a serial port to the EXI bus. [Patches] are needed to use it.
+
+[USB Gecko]: https://wiibrew.org/wiki/USB_Gecko
+[Patches]: https://github.com/torvalds/linux/compare/master...neuschaefer:linux:wii
+
+
+## Mainline Linux support
 
 
 | Feature                 | Status                       | (to be) merged in | Other comments                          |

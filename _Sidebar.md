@@ -22,6 +22,7 @@ Cameras/DVRs:
 
 Networking equipment:
 - [[QIVICON Home Base 2]]&nbsp;([[SD5650T-V110]])
+- [Speedport Smart 4 Typ B](Telekom-Speedport-Smart-4-Typ-B)
 - [[Arris TG3442DE]], [[ASUS RT-AX1800U]]
 
 TVs and set-top boxes:
