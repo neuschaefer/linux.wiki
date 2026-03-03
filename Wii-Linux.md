@@ -6,6 +6,16 @@ adds a serial port to the EXI bus. [Patches] are needed to use it.
 [USB Gecko]: https://wiibrew.org/wiki/USB_Gecko
 [Patches]: https://github.com/torvalds/linux/compare/master...neuschaefer:linux:wii
 
+In order to boot Linux, you first need to install [BootMii] on your Wii, and
+prepare a SD card with [mini]'s `armboot.bin` in the `bootmii` subdirectory.
+Note that [not all SD cards will work]. Then compile Linux for the Wii, and
+copy `arch/powerpc/boot/dtbImage.wii` to the SD card as `bootmii/ppcboot.elf`.
+Note also that your kernel should not be to big. Try to keep it below 8 MiB.
+
+[BootMii]: https://wiibrew.org/wiki/BootMii
+[mini]: https://github.com/fail0verflow/mini
+[not all SD cards will work]: https://wiibrew.org/wiki/BootMii/SD_Card_Compatibility_List
+
 
 ## Mainline Linux support
 
