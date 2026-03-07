@@ -17,7 +17,7 @@ E-Book readers:
 - [Netronix EC](Netronix-MSP430-embedded-controller), [[eKTF2132 touchscreen]]
 
 Cameras/DVRs:
-- [AHB780XTB DVR](AHB780XTB-Digital-Video-Recorder) (Hi3520D)
+- [AHB780XTB DVR](AHB780XTB-Digital-Video-Recorder) (Hi3520D), [NBD8032](NBD8032-Digital-Video-Recorder)
 - [Hi3518-based](Hi3518-IPCams)
 
 Networking equipment:

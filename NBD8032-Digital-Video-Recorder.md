@@ -1,4 +1,4 @@
-<img src="NBD8032-Digital-Video-Recorder/board.jpg" alt="photo of the PCB" width="30%" align="right"/>
+<img src="NBD8032-Digital-Video-Recorder/board.jpg" alt="photo of the PCB" width="60%" align="right"/>
 
 NBD8032RA is a digital video recorder (DVR) board.
 
