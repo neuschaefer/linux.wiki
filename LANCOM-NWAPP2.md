@@ -96,8 +96,14 @@ Pressing enter after boot starts the LCOS shell.
 
 ## Jumpers
 
-- Booting with JP3 (`DBG`) bridged drops you into a little shell.
-- Shorting JP5 to ground disables the watchdog.
+There are two (usually unpopulated) two-pin headers in the middle of the board,
+roughly between the SoC and the Ethernet port. To the left (towards the WiFi
+card) and back (towards the ports) is JP3, labelled `DBG`, and to the right and
+front is JP5.
+
+- Booting with JP3 (`DBG`) bridged drops you into a little shell, and might
+  also disable the internal watchdog in the LANCOM bootloader.
+- Shorting JP5 to ground disables the external watchdog (see Chips section)
 
 
 ## Bootloader shell
