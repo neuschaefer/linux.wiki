@@ -176,14 +176,19 @@ The test (`T`) menu has a few more peek/poke commands, as well as `lspci`.
 `e0000000`|   1 MiB   | MMIO (relocated by `IMMRBAR`)
 
 
-## Flash layout
+## Flash partition layout
 
- address  | length   | description
-----------|----------|----------------------
-`00000000`|`00008000`| loader 1
-`00008000`|`00078000`| loader 2
-`00080000`|`00f80000`| loader spare (empty)
-`01000000`|`0f000000`| YAFFS file system
+ address  | length   | name     | description
+----------|----------|----------|----------------------
+`00000000`|`00008000`| Loader1  | first stage bootloader
+`00008000`|`00078000`| Loader2  | second stage bootloader
+`00080000`|`00f80000`| LdrSpare | loader spare (empty)
+`01000000`|`0f000000`| YAFFS    | YAFFS file system
+
+NOTE: The YAFFS file system is used by the bootloader to store firmware images.
+Unless you patch or replace the bootloader, you can't overwrite it with a
+different kind of filesystem. If you need space, try the _loader spare_
+partition, and start at 0x100000 (1 MiB mark) to skip the U-Boot environment.
 
 
 ## GPIOs
