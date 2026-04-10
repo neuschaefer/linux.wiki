@@ -190,6 +190,14 @@ Unless you patch or replace the bootloader, you can't overwrite it with a
 different kind of filesystem. If you need space, try the _loader spare_
 partition, and start at 0x100000 (1 MiB mark) to skip the U-Boot environment.
 
+NOTE #2: The board doesn't come with U-Boot, it uses a LANCOM-specific
+bootloader. The safe way to run your own code (documented below, in _Installing
+custom software_) is to install it into the YAFFS file system, just like LCOS
+(LANCOM Operating System) images would normally be installed. Installing U-Boot
+in place of LCOS provides a flexible boot flow. _Ideally U-Boot would be
+installed as the first-stage bootloader, but I haven't developed an unbricking
+tool._
+
 
 ## GPIOs
 
@@ -272,6 +280,10 @@ In L-321 devices, only one of the two mini-PCIe slots is populated.
 
 
 ## Installing custom software
+
+The LANCOM bootloader makes it possible to install your own code through the
+serial port. It will be stored in the internal flash file system. Do not
+attempt to write to flash offset 0, or you may end up with a brick.
 
 Hardware prerequisites:
 
